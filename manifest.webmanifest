@@ -1,0 +1,17 @@
+{
+  "name": "Školní rychlík",
+  "short_name": "Rychlík",
+  "description": "Procvičování matematiky, češtiny a angličtiny pro 2. a 5. třídu.",
+  "lang": "cs",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#8fd6f2",
+  "theme_color": "#8fd6f2",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

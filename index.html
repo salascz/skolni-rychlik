@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<title>Školní rychlík</title>
+<meta name="claude:search" content="Mobilní procvičovací hra v češtině pro 2. a 5. třídu základní školy. Hráč si vybere téma z matematiky, češtiny nebo angličtiny, odpoví na deset úloh a za dojetou jízdu získá vagon do svého vlaku. Ilustrovaná krajina s mašinkou a žlutými poli. Kvíz, drilovací hra, příprava na přijímačky, matematika, pravopis, anglická slovíčka a poslech.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8fd6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14264a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rychlík">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Nunito";src:url(fonts/nunito-latin-ext.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito";src:url(fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Baloo 2";src:url(fonts/baloo-2-latin-ext.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Baloo 2";src:url(fonts/baloo-2-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;--sky:light-dark(#8fd6f2,#14264a);--sky2:light-dark(#d9f3fb,#2c4a7c);--hill:light-dark(#5fae6b,#1f4a45);--hill2:light-dark(#3f8f58,#17383a);--field:light-dark(#ffd21f,#8a6a10);--field2:light-dark(#f2b900,#6d520a);--paper:light-dark(#fff,#1a2744);--ink:light-dark(#14263d,#f2f6ff);--mut:light-dark(#4d5f75,#b3c1da);--line:light-dark(#c9d6e2,#3b4d74);--red:#d7263d;--redt:light-dark(#b8152c,#ff97a3);--ok:light-dark(#1b7a3d,#7fe0a0);--okb:light-dark(#d8f5e0,#17452c);--nob:light-dark(#ffe1e4,#4f1c2a);--sun:light-dark(#fff3b0,#f4f1da)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,10vw,52px)}h2{font-size:28px}h3{font-size:21px;margin:22px 0 10px}
+p{margin:6px 0}
+button{font:800 17px/1.2 Nunito,system-ui,sans-serif;color:inherit;background:none;border:0;min-height:48px;padding:10px 16px;border-radius:14px;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#app{min-height:100%;display:flex;flex-direction:column}
+.sc{position:relative;background:linear-gradient(var(--sky),var(--sky2));overflow:hidden;flex:none}
+.sc>svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.sc .t{position:relative;padding:20px 20px 0;max-width:720px;margin:auto}
+.home{height:min(56vh,480px)}.top{height:250px}.play{height:164px}
+.b{width:100%;max-width:720px;margin:auto;margin-top:0;padding:18px 18px 32px;flex:1}
+.go{background:var(--red);color:#fff;width:100%;font-size:20px;min-height:58px;box-shadow:0 4px 0 #8f1023}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #8f1023}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.who{min-height:104px;font:800 27px/1.1 "Baloo 2",Nunito,sans-serif;color:#14263d;background:#ffd21f;box-shadow:0 4px 0 #c99a00;text-align:left}
+.who small{display:block;font:700 15px/1.3 Nunito,sans-serif;margin-top:4px}
+.who+.who{background:var(--red);color:#fff;box-shadow:0 4px 0 #8f1023}
+.top2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lk{color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:10px 4px;font-weight:700}
+.tp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tp button{border:2px solid var(--line);text-align:left;min-height:74px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.dots{display:flex;gap:4px}.dots i{height:7px;flex:1;border-radius:4px;background:var(--line)}.dots i.y{background:var(--ok)}
+.q{font-size:22px;font-weight:700;line-height:1.35;text-align:center;margin:8px 0 16px;overflow-wrap:break-word}
+.big{font:800 clamp(34px,10vw,46px)/1.15 "Baloo 2",Nunito,sans-serif}
+mark{background:#ffd21f;color:#14263d;border-radius:6px;padding:0 5px}
+.read{background:light-dark(#eef7fb,#24355a);border-radius:14px;padding:14px 16px;font-size:17px;margin-bottom:12px}
+.op{display:grid;gap:10px}.op.s{grid-template-columns:repeat(2,minmax(0,1fr))}.op.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.op button{border:2px solid var(--line);min-height:58px;font-size:19px}.op.s button,.op.s3 button{font-size:26px}
+.op .y,.in.y{border-color:var(--ok);background:var(--okb)}.op .n,.in.n{border-color:var(--red);background:var(--nob)}
+.in{border:3px solid var(--line);border-radius:14px;height:62px;display:grid;place-items:center;font:800 34px/1 "Baloo 2",sans-serif;max-width:340px;margin:0 auto 12px}
+.pic{font-size:92px;line-height:1.15;text-align:center;font-weight:800}.op.ob button{font-size:44px;min-height:84px}.au{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:0 0 12px}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:340px;margin:auto}
+.pad button{background:light-dark(#e4f3fa,#2a3d66);font-size:25px;min-height:54px}.pad .ok{background:var(--red);color:#fff}
+.fb{border-radius:14px;padding:12px 16px;margin:14px 0;background:var(--nob)}.fb.y{background:var(--okb);text-align:center;font-weight:800}
+.fig{display:block;margin:0 auto 12px;max-width:100%}
+.tr{overflow-x:auto;background:var(--field);margin:0;flex:none}.tr svg{display:block;height:92px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{grid-column:1/-1;height:9px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}.bar i.w{background:var(--red)}
+.note{color:var(--mut);font-size:15px}
+textarea{width:100%;font:500 16px/1.4 ui-monospace,monospace;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-height:78px}
+.sec{border:2px solid var(--line)}
+.x{width:48px;padding:0;font-size:24px;background:var(--paper);border-radius:50%}
+#lo{transition:transform .6s cubic-bezier(.3,.8,.4,1)}
+@media(prefers-reduced-motion:reduce){#lo{transition:none}}
+@media(min-width:640px){.tp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body><div id="app"></div>
+<script id="data">
+// ===== Úlohy =====
+let rnd=Math.random;
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pick=a=>a[ri(0,a.length-1)];
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nf=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
+const pl=(n,a,b,c)=>nf(n)+' '+(n===1?a:n>1&&n<5?b:c);
+const N=(q,a,e,x)=>({q,a:String(a),e,...x});               // číselná odpověď
+const C=(q,a,o,e,x)=>({q,a:String(a),o:mix([a,...o].map(String)),e,...x}); // výběr
+const near=(a,d)=>{const s=new Set;for(const k of mix([-3,-2,-1,1,2,3]))if(a+k*d>0&&s.size<3)s.add(a+k*d);return[...s]};
+
+// doplňovačka: "b[y]dlit" -> b_dlit
+const gap=(s,e,o,sm)=>{const a=s.match(/\[(.+?)\]/)[1];return{q:s.replace(/\[.+?\]/,'_'),a,o:o||(a==='í'||a==='ý'?['í','ý']:['i','y']),e:`Správně je ${s.replace(/[\[\]]/g,'')}. ${e}`,big:sm?0:1}};
+const L=t=>t.trim().split('\n').map(r=>r.split('|').map(s=>s.trim()));
+
+const IY2='ch[y]ba r[y]ba k[y]tka r[ý]ma k[y]selý h[ý]bat ch[y]trý d[ý]m d[ý]chat t[y]gr t[ý]den mot[ý]l n[y]ní korun[y] hrad[y] jahod[y] noh[y] ruk[y] d[í]tě hod[i]ny d[i]vadlo t[i]cho n[i]tě ž[i]vot ž[í]žala š[i]ška š[í]pek č[í]slo č[i]stý ř[í]zek ř[í]jen c[i]bule c[i]hla j[í]dlo j[i]tro koč[i]čka uč[i]tel poč[í]tač'.split(' ');
+const iyE=s=>{const i=s.indexOf('['),two=s.slice(i-2,i),c=two==='ch'?'ch':s[i-1],soft=/[ií]/.test(s[i+1]);
+ return /[dtn]/.test(c)?(soft?`Slyšíme měkké ${{d:'ď',t:'ť',n:'ň'}[c]}, proto píšeme měkké i.`:`Slyšíme tvrdé ${c}, proto píšeme tvrdé y.`):soft?`Po měkké souhlásce ${c} píšeme měkké i.`:`Po tvrdé souhlásce ${c} píšeme tvrdé y.`};
+const UU='[ú]nor [ú]l [ú]kol [ú]terý [ú]směv [ú]dolí [ú]klid [ú]raz [ú]sta [ú]zký d[ů]m k[ů]ň st[ů]l p[ů]l s[ů]l v[ů]z dom[ů] m[ů]j r[ů]že m[ů]ra h[ů]l p[ů]lnoc k[ů]že k[ů]ra sch[ů]ze kr[ů]ta'.split(' ');
+const PAR=L(`hra[d]|t|hrady
+zu[b]|p|zuby
+holu[b]|p|holubi
+chlé[b]|p|chleba
+slou[p]|b|sloupy
+čá[p]|b|čápi
+kre[v]|f|krve
+ostro[v]|f|ostrovy
+mrke[v]|f|mrkve
+kabá[t]|d|kabáty
+kr[t]|d|krti
+hla[d]|t|hladový
+me[d]|t|medový
+vů[z]|s|vozy
+obra[z]|s|obrazy
+mrá[z]|s|mrazy
+hla[s]|z|hlasy
+no[s]|z|nosy
+nů[ž]|š|nože
+mu[ž]|š|muži
+my[š]|ž|myši
+ko[š]|ž|koše
+sní[h]|ch|sněhu
+bře[h]|ch|břehy
+kru[h]|ch|kruhy
+hra[ch]|h|hrachu
+stra[ch]|h|strachy
+vla[k]|g|vlaky`);
+const SL='strom dům pes most má-ma koč-ka ško-la ko-lo au-to med-věd tram-vaj ja-ho-da mo-tor-ka po-hád-ka slu-níč-ko ve-ver-ka po-čí-tač au-to-bus te-le-vi-ze čo-ko-lá-da ko-lo-běž-ka ru-ka-vi-ce lo-ko-mo-ti-va'.split(' ');
+
+const VY=L(`V pokoji máme nový náb[y]tek.|Nábytek je vyjmenované slovo.
+Na louce se pásl b[ý]k.|Býk je vyjmenované slovo.
+Chtěl bych b[ý]t pilotem.|Být ve významu existovat je vyjmenované slovo.
+Hodiny začaly b[í]t dvanáct.|Bít ve významu tlouct není vyjmenované slovo.
+Nab[í]dl mi kousek dortu.|Nabídnout není příbuzné s žádným vyjmenovaným slovem.
+Babička suší b[y]linky na čaj.|Bylina je příbuzná se slovem býlí.
+Každé ráno sl[y]ším zvony.|Slyšet je vyjmenované slovo.
+Na l[y]žích jezdíme každou zimu.|Lyže je vyjmenované slovo.
+Pan ml[y]nář mele mouku.|Mlynář je příbuzný se slovem mlýn.
+Pl[y]šový medvěd seděl na polici.|Plyš je vyjmenované slovo.
+Bl[í]zko školy je park.|Blízko není příbuzné se slovem blýskat se.
+Na obloze se zabl[ý]sklo.|Zablýsknout se je příbuzné se slovem blýskat se.
+Kolem domu vede úzká ul[i]ce.|Ulice není vyjmenované slovo.
+Um[y]j si ruce.|Umýt je příbuzné se slovem mýt.
+Musíš těsto zam[í]chat.|Míchat není vyjmenované slovo.
+Hm[y]z létal kolem lampy.|Hmyz je vyjmenované slovo.
+Omlouvám se, zm[ý]lil jsem se.|Zmýlit se je příbuzné se slovem mýlit se.
+Lukostřelec m[í]řil na terč.|Mířit není vyjmenované slovo.
+Kočka chytila m[y]š.|Myš je vyjmenované slovo.
+P[y]tel brambor byl těžký.|Pytel je vyjmenované slovo.
+Je p[y]šný na svůj úspěch.|Pyšný je příbuzný se slovem pýcha.
+Děda řezal prkno p[i]lou.|Pila není vyjmenované slovo.
+Včela sbírá p[y]l.|Pyl je vyjmenované slovo.
+Kůň si poranil kop[y]to.|Kopyto je vyjmenované slovo.
+Slep[ý]š zmizel v trávě.|Slepýš je vyjmenované slovo.
+Dej mi kousek s[ý]ra.|Sýr je vyjmenované slovo.
+Hlavička zápalky byla cítit s[í]rou.|Síra je chemická látka, se sýrem není příbuzná.
+Po obědě jsem byl s[y]tý.|Sytý je vyjmenované slovo.
+Rybář hodil s[í]ť do vody.|Síť není vyjmenované slovo.
+Květiny bez vody us[y]chají.|Usychat je vyjmenované slovo.
+Rychle si zv[y]kl na nové spolužáky.|Zvyknout si je vyjmenované slovo.
+Náš dům je v[y]šší než váš.|Vyšší je příbuzné se slovem vysoký.
+V noci v lese houkal v[ý]r.|Výr je pták a vyjmenované slovo.
+Voda v řece vytvořila v[í]r.|Vír je točící se voda, není to pták výr.
+Krávy přežv[y]kují trávu.|Přežvykovat je příbuzné se slovem žvýkat.
+V[í]tr ohýbal stromy.|Vítr nezačíná předponou vý-, slovo je příbuzné s vát.
+Učím se cizí jaz[y]k.|Jazyk je vyjmenované slovo.
+Na hory jezdíme v z[i]mě.|Zima není vyjmenované slovo.
+Kdo je unavený, ten z[í]vá.|Zívat není vyjmenované slovo.
+Jak se ta hora naz[ý]vá?|Nazývat je vyjmenované slovo.`);
+const SH=L(`Děti si hrál[y] na hřišti.|Děti jsou v množném čísle rodu ženského.
+Kluci běžel[i] domů.|Kluci jsou rod mužský životný.
+Psi celou noc štěkal[i].|Psi jsou rod mužský životný.
+Vlaky přijel[y] pozdě.|Vlaky jsou rod mužský neživotný.
+Koťata spal[a] v košíku.|Koťata jsou rod střední.
+Holky a kluci šl[i] do kina.|V několikanásobném podmětu je rod mužský životný (kluci), má přednost.
+Kočky mňoukal[y] u dveří.|Kočky jsou rod ženský.
+Auta stál[a] v řadě.|Auta jsou rod střední.
+Stromy se ohýbal[y] ve větru.|Stromy jsou rod mužský neživotný.
+Rodiče odjel[i] na víkend.|Rodiče jsou rod mužský životný.
+Sestry a bratr hrál[i] karty.|Bratr je rod mužský životný, má přednost.
+Ptáci odletěl[i] na jih.|Ptáci jsou rod mužský životný.
+Jablka spadl[a] ze stromu.|Jablka jsou rod střední.
+Slepice a kuřata zobal[y] zrní.|Ženský a střední rod spolu, bez mužského životného: píšeme y.
+Učitelé rozdal[i] sešity.|Učitelé jsou rod mužský životný.
+Hvězdy jasně zářil[y].|Hvězdy jsou rod ženský.
+Mraky zakryl[y] slunce.|Mraky jsou rod mužský neživotný.
+Okna zůstal[a] otevřená.|Okna jsou rod střední.
+Sněhuláci na slunci roztál[i].|Sněhuláci jsou rod mužský životný.
+Knihy ležel[y] na polici.|Knihy jsou rod ženský.`);
+const KO=L(`vysok[ý] strom|Tvrdé přídavné jméno, vzor mladý.
+letn[í] tábor|Měkké přídavné jméno, vzor jarní.
+ciz[í] země|Měkké přídavné jméno, vzor jarní.
+drah[ý] dárek|Tvrdé přídavné jméno, vzor mladý.
+nov[ý] soused|Jednotné číslo, vzor mladý: mladý soused.
+nov[í] sousedé|1. pád množného čísla životný: mladí sousedé.
+mlad[í] sportovci|1. pád množného čísla životný, vzor mladý.
+ps[í] bouda|Měkké přídavné jméno, vzor jarní.
+u řek[y]|Vzor žena: u ženy.
+mezi dom[y]|Vzor hrad: mezi hrady.
+staré hrad[y]|Vzor hrad, 1. pád množného čísla.
+šel s kamarád[y]|7. pád, vzor pán: s pány.
+vidím kamarád[y]|4. pád, vzor pán: vidím pány.
+přišli kamarád[i]|1. pád, vzor pán: páni.
+ps[i] štěkají|1. pád, vzor pán: páni.
+vidím dva ps[y]|4. pád, vzor pán: vidím pány.
+v zimě krmíme pták[y]|4. pád, vzor pán: krmíme pány.
+na pol[i]|Vzor moře: na moři.
+k moř[i]|Vzor moře, 3. pád.
+bez kost[i]|Vzor kost, 2. pád.
+mluvil s muž[i]|Vzor muž, 7. pád množného čísla.
+pod lavic[í]|Vzor růže, 7. pád: pod růží.`);
+const D={pod:['podstatné jméno','Je to název osoby, zvířete, věci, vlastnosti nebo děje.'],pri:['přídavné jméno','Ptáme se na něj: jaký, který, čí.'],zaj:['zájmeno','Zastupuje jméno, ukazuje na něj nebo přivlastňuje.'],cis:['číslovka','Vyjadřuje počet nebo pořadí.'],slo:['sloveso','Vyjadřuje děj nebo stav.'],prs:['příslovce','Ptáme se: kde, kdy, jak. Tvar slova se neskloňuje.'],pre:['předložka','Stojí před jménem a pojí se s pádem.'],spo:['spojka','Spojuje slova nebo věty.'],cit:['citoslovce','Napodobuje zvuk nebo vyjadřuje pocit.']};
+const DR=L(`*Rychle* běžel domů.|prs
+Má moc *rychlý* běh.|pri
+Dostal *tři* jablka.|cis
+Kniha leží *na* stole.|pre
+*My* půjdeme první.|zaj
+Přišel, *ale* neměl čas.|spo
+*Haf*, ozvalo se za plotem.|cit
+Děti *zpívají* koledy.|slo
+*Radost* se nedá koupit.|pod
+*Dnes* bude pršet.|prs
+Sešli jsme se *před* školou.|pre
+Máma *a* táta vaří.|spo
+*Jeho* kolo je modré.|zaj
+Doběhl *druhý* do cíle.|cis
+Máme *dřevěný* stůl.|pri
+*Bum*, dveře se zabouchly.|cit
+Cesta *vede* lesem.|slo
+*Zpěv* ptáků mě probudil.|pod
+Zůstaneme *doma*.|prs
+*Protože* pršelo, zůstali jsme uvnitř.|spo
+Nikdo *ho* neviděl.|zaj
+Jdu *k* babičce.|pre
+Závodu se účastnilo *sto* lidí.|cis
+Na *běh* si beru staré boty.|pod`);
+// otázka | správně | špatně;špatně;špatně | vysvětlení
+const SV=L(`Které slovo má opačný význam než „odvážný“?|zbabělý|statečný;silný;veselý|Odvážný a zbabělý jsou slova protikladná.
+Které slovo znamená skoro totéž co „pospíchat“?|spěchat|váhat;čekat;loudat se|Pospíchat a spěchat jsou slova souznačná.
+Které slovo je nadřazené slovům jablko, hruška, švestka?|ovoce|strom;zahrada;zelenina|Jablko, hruška i švestka jsou druhy ovoce.
+Které slovo není příbuzné se slovem „les“?|lesk|lesník;lesní;zalesnit|Lesk souvisí se slovem lesknout se.
+Které slovo není příbuzné se slovem „voda“?|vodit|vodník;vodní;povodeň|Vodit souvisí se slovem vést.
+Které slovo má více významů?|koruna|čtvrtek;tužka;sníh|Koruna je na stromě, na hlavě krále i v peněžence.
+Dokonči přísloví: Kdo jinému jámu kopá,|sám do ní padá.|ten má hlad.;ten dál dojde.;ten nic nezkazí.|Kdo chce ublížit druhému, často ublíží sobě.
+Co znamená: „Bez práce nejsou koláče“?|Bez snahy nic nezískáš.|Pekař má těžkou práci.;Sladké se nemá jíst.;Koláče jsou drahé.|Přísloví říká, že úspěch si musíme zasloužit.
+Co znamená rčení „mít obě ruce levé“?|být nešikovný|psát levou rukou;být líný;mít zraněné ruce|Říká se to o někom, komu nejde ruční práce.
+Co znamená „házet flintu do žita“?|předčasně se vzdát|lovit na poli;být nepořádný;rozčílit se|Vzdává se ten, kdo přestane bojovat.
+Které slovo je zdrobnělina?|domeček|domov;dům;domácí|Domeček je malý dům.
+Které slovo je spisovné?|okno|vokno;voko;vobraz|Ostatní slova mají navíc nespisovné v-.
+Které slovo je citově zabarvené záporně?|psisko|pes;štěně;pejsek|Psisko vyjadřuje nelibost, pejsek naopak něhu.
+Které slovo má opačný význam než „příchod“?|odchod|východ;vchod;průchod|Přijít a odejít jsou protiklady.
+Která dvojice slov má opačný význam?|hojnost – nedostatek|chytrý – bystrý;dům – stavení;běžet – utíkat|Ostatní dvojice jsou souznačné.
+Které slovo do řady nepatří?|vrabec|kapr;štika;pstruh|Vrabec je pták, ostatní jsou ryby.`);
+const SK=L(`Která věta je souvětí?|Když přišel domů, snědl oběd.|Po příchodu domů snědl oběd.;Honza a Eva snědli oběd.;Snědl oběd rychle a s chutí.|Souvětí má dvě slovesa v určitém tvaru: přišel, snědl.
+Kolik vět má souvětí: „Vím, že přijdeš, protože jsi to slíbil.“?|3|1;2;4|Přísudky jsou tři: vím, přijdeš, jsi slíbil.
+Kolik vět je v: „Ráno vstanu, nasnídám se a vyrazím.“?|3|1;2;4|Přísudky jsou tři: vstanu, nasnídám se, vyrazím.
+Co je podmětem věty „Na střeše seděl černý kos.“?|kos|střeše;seděl;černý|Kdo, co seděl? Kos.
+Co je podmětem věty „Večer nás navštívila teta.“?|teta|večer;nás;navštívila|Kdo, co nás navštívila? Teta.
+Ve které větě je podmět nevyjádřený?|Včera jsme byli v kině.|Petr byl v kině.;V kině byla tma.;Film se nám líbil.|Podmět „my“ poznáme jen ze slovesa.
+Ve které větě je několikanásobný podmět?|Táta a strýc opravují plot.|Táta opravuje plot a branku.;Táta pilně opravuje plot.;Táta zpívá a opravuje plot.|Kdo opravuje? Táta a strýc.
+Co je základní skladební dvojice ve větě „Malý chlapec hodil míč.“?|chlapec hodil|malý chlapec;hodil míč;malý míč|Dvojici tvoří podmět a přísudek.
+Která věta má správně čárku?|Nevím, kde je klíč.|Koupil jsem chleba, a mléko.;Večer, půjdeme domů.;Máma, a táta čtou.|Čárka odděluje věty v souvětí.
+Která věta má správně čárky?|Koupili jsme jablka, hrušky a švestky.|Koupili jsme, jablka hrušky a švestky.;Koupili jsme jablka hrušky, a švestky.;Koupili jsme jablka, hrušky, a švestky.|Ve výčtu píšeme čárku, před „a“ ne.
+Která spojka se hodí: „Zůstal doma, ___ byl nemocný.“?|protože|ale;nebo;ani|Druhá věta říká důvod.
+Která přímá řeč je zapsaná správně?|Eva řekla: „Přijdu brzy.“|Eva řekla „přijdu brzy“.;Eva řekla: Přijdu brzy.;Eva řekla, „Přijdu brzy.“|Po uvozovací větě je dvojtečka, pak uvozovky a velké písmeno.
+Jaký druh věty je „Kéž by už byly prázdniny!“?|přací|tázací;rozkazovací;oznamovací|Věta vyjadřuje přání.
+Ve kterém tvaru je sloveso „pojedeme“?|1. osoba, číslo množné|1. osoba, číslo jednotné;2. osoba, číslo množné;3. osoba, číslo množné|My pojedeme.
+Ve kterém pádě je slovo „kamarádovi“ ve větě „Napsal kamarádovi.“?|3. pád|1. pád;4. pád;6. pád|Komu, čemu napsal? Kamarádovi.
+Podle kterého vzoru se skloňuje slovo „postel“?|píseň|kost;růže;žena|Bez postele jako bez písně, postele jako písně.`);
+const TX=[["Ježek se na zimu připravuje už od konce léta. Hodně žere, aby si vytvořil zásobu tuku. V listopadu si pod hromadou listí postaví hnízdo a usne. Během spánku mu srdce bije mnohem pomaleji. Probudí ho až jarní teplo. Kdo na podzim spálí hromadu listí, aniž by ji prohlédl, může ježkovi ublížit.",
+["Proč ježek na konci léta hodně žere?","Aby měl zásobu tuku na zimu.","Aby rychleji běhal.;Aby postavil hnízdo.;Aby nemusel spát.","Stojí to ve druhé větě."],
+["Co by měl podle textu udělat člověk, než spálí listí?","Prohlédnout hromadu.","Počkat na zimu.;Nakrmit ježka.;Polít listí vodou.","Vyplývá to z poslední věty."],
+["Který nadpis se k textu hodí nejlépe?","Jak ježek přečká zimu","Čím krmit ježka;Podzim na zahradě;Nebezpečná zvířata","Celý text je o přípravě na zimu a zimním spánku."]],
+["Kroužek keramiky začíná v úterý v 15.30 a trvá hodinu a půl. První hodina je zdarma. Na každou další si přineste zástěru, hlínu dostanete na místě. Kdo nemůže přijít, ať se omluví nejpozději v pondělí. Hotové výrobky si děti odnesou až za dva týdny, protože se musí vysušit a vypálit.",
+["V kolik hodin kroužek končí?","v 17.00","v 16.30;v 17.30;v 16.00","15.30 a hodina a půl je 17.00."],
+["Co si mají děti přinést?","zástěru","hlínu;hotový výrobek;omluvenku","Hlínu dostanou na místě."],
+["Proč si děti neodnesou výrobek hned?","Musí se vysušit a vypálit.","Učitel ho musí ohodnotit.;Není zaplacený.;Vystavuje se ve škole.","Důvod je v poslední větě za slovem protože."]],
+["Lucka stála na startu a kolena se jí třásla. Loni tady upadla hned v první zatáčce. „Letos pojedu pomaleji,“ slíbila si. Pak zazněl výstřel. V první zatáčce zpomalila a tři závodnice ji předjely. Na rovince však přidala a jednu po druhé dohnala. Cílem projela druhá a smála se od ucha k uchu.",
+["Jak se Lucka cítila před startem?","Měla strach.","Nudila se.;Byla unavená.;Měla vztek.","Třásla se jí kolena a vzpomínala na pád."],
+["Co znamená „jednu po druhé dohnala“?","Postupně dojela všechny tři.","Dojela jen dvě závodnice.;Závodnice jí ujely.;Jela vedle jedné z nich.","Jednu po druhé znamená postupně všechny."],
+["Co se v textu stalo nejdřív?","Lucka upadla v zatáčce.","Zazněl výstřel.;Předjely ji tři závodnice.;Projela cílem.","Upadla už loni."]],
+["Papír se dá recyklovat jen několikrát, protože se jeho vlákna pokaždé zkrátí. Sklo se naopak dá tavit stále dokola. Do modrého kontejneru patří noviny, sešity i krabice. Mastná krabice od pizzy tam ale nepatří, protože tuk recyklaci kazí. Myslím si, že třídit by mělo bavit každého.",
+["Proč se papír nedá recyklovat stále dokola?","Zkracují se jeho vlákna.","Vybledne.;Je příliš těžký.;Roztaví se.","Říká to první věta."],
+["Která věta vyjadřuje názor, ne fakt?","Třídit by mělo bavit každého.","Sklo se dá tavit stále dokola.;Vlákna papíru se zkracují.;Sešity patří do modrého kontejneru.","Názor poznáme podle slov „myslím si“."],
+["Co podle textu do modrého kontejneru nepatří?","mastná krabice","sešit;noviny;čistá krabice","Tuk recyklaci kazí."]]];
+const fromList=(l,n)=>mix(l).slice(0,n);
+const mc=r=>C(r[0],r[1],r[2].split(';'),r[3]);
+const rep=(n,f)=>{const o=[],s=new Set;let g=0;while(o.length<n&&g++<300){const x=f();const k=x.q+JSON.stringify(x.f||'');if(!s.has(k)){s.add(k);o.push(x)}}return o};
+const B=(q,a,e)=>N(q,a,e,{big:1});
+
+// Slovní úlohy pro 2. třídu: pevná sada 60 úloh, protože ke každé je nahrávka. Změna šablon nebo pořadí = nahrát znovu.
+const seeded=(x,f)=>{rnd=()=>(x=(x*48271)%2147483647)/2147483647;try{return f()}finally{rnd=Math.random}};
+const SU2=seeded(2026,()=>rep(60,()=>{const a=ri(12,40),b=ri(5,11),k=ri(5,9),m=ri(2,5);return pick([
+  ()=>N(`Na hřišti bylo ${a} dětí. Přišlo dalších ${b}. Kolik dětí je na hřišti teď?`,a+b,`${a} + ${b} = ${a+b}`),
+  ()=>N(`V košíku bylo ${a} jablek. Snědli jsme jich ${b}. Kolik jablek zbylo?`,a-b,`${a} − ${b} = ${a-b}`),
+  ()=>N(`Vlak má ${pl(m,'vagon','vagony','vagonů')}. V každém sedí ${k} lidí. Kolik lidí jede vlakem?`,m*k,`${m} · ${k} = ${m*k}`),
+  ()=>N(`Eva má ${a} korun. Petr má o ${b} korun více. Kolik korun má Petr?`,a+b,`O ${b} více znamená přičíst: ${a} + ${b} = ${a+b}`),
+  ()=>N(`Honza má ${a} kartiček. Jana má o ${b} méně. Kolik kartiček má Jana?`,a-b,`O ${b} méně znamená odečíst: ${a} − ${b} = ${a-b}`),
+  ()=>N(`${m*k} bonbonů rozdělíme spravedlivě mezi ${m} děti. Kolik dostane každé?`.replace('5 děti','5 dětí'),k,`${m*k} : ${m} = ${k}`),
+  ()=>N(`Kniha má ${a+b} stran. Přečetl jsem ${b} stran. Kolik stran zbývá?`,a,`${a+b} − ${b} = ${a}`)])()}));
+const T={
+2:{
+ soucet:['Počítání do 100','m',(n,l)=>rep(n,()=>{let a,b;
+  if(l===1){const t=ri(1,8),u=ri(1,8);if(ri(0,1)){b=ri(1,9-u);a=t*10+u;return B(`${a} + ${b} =`,a+b,`Desítky zůstanou, jednotky sečteme: ${u} + ${b} = ${u+b}.`)}b=ri(1,u);a=t*10+u;return B(`${a} − ${b} =`,a-b,`Desítky zůstanou, jednotky odečteme: ${u} − ${b} = ${u-b}.`)}
+  if(l===2){const t=ri(1,8)*10,u=ri(3,9);b=ri(11-u,9);if(ri(0,1))return B(`${t+u} + ${b} =`,t+u+b,`Nejdřív do celé desítky: ${t+u} + ${10-u} = ${t+10}. Pak ještě ${b-10+u}.`);const s=t+10+u+b-10;return B(`${s} − ${b} =`,s-b,`Nejdřív na celou desítku: ${s} − ${s%10} = ${s-s%10}. Pak ještě ${b-s%10}.`)}
+  a=ri(12,68);b=ri(11,98-a);if(ri(0,1))return B(`${a} + ${b} =`,a+b,`${a} + ${b-b%10} = ${a+b-b%10}, pak přičti ${b%10}.`);return B(`${a+b} − ${b} =`,a,`${a+b} − ${b-b%10} = ${a+b%10}, pak odečti ${b%10}.`)})],
+ nasob:['Násobilka 2 až 5','m',(n,l)=>rep(n,()=>{const a=l===1?pick([2,3]):ri(2,5),b=ri(l===1?1:2,10);if(l===3&&ri(0,1))return B(`${a*b} : ${a} =`,b,`Protože ${b} · ${a} = ${a*b}.`);return B(`${b} · ${a} =`,a*b,`${b} · ${a} = ${a*b}. Kontrola: ${b-1} · ${a} = ${(b-1)*a} a ještě ${a}.`)})],
+ slovni2:['Slovní úlohy','m',n=>fromList(SU2,n)],
+ hodiny:['Hodiny','m',n=>rep(n,()=>{const h=ri(1,12),m=pick([0,15,30,45]),x=h%12+1,H=['','jedna','dvě','tři','čtyři','pět','šest','sedm','osm','devět','deset','jedenáct','dvanáct'],P=['','jedné','druhé','třetí','čtvrté','páté','šesté','sedmé','osmé','deváté','desáté','jedenácté','dvanácté'],A=['','jednu',...H.slice(2)];
+  const s=(h,m)=>{const x=h%12+1;return m===0?`${H[h]} ${h===1?'hodina':h<5?'hodiny':'hodin'}`:m===30?`půl ${P[x]}`:m===15?`čtvrt na ${A[x]}`:`tři čtvrtě na ${A[x]}`};
+  return C('Kolik je hodin?',s(h,m),[s(x,m),...mix([0,15,30,45].filter(k=>k!==m)).slice(0,2).map(k=>s(h,k))],m===0?'Velká ručička je na dvanáctce, je celá hodina.':m===30?`Velká ručička je na šestce, je půl. Malá je v půli cesty k ${x}.`:m===15?`Velká ručička je na trojce, je čtvrt. Malá míří k ${x}.`:`Velká ručička je na devítce, jsou tři čtvrtě. Malá je skoro na ${x}.`,{f:['clock',h,m]})})],
+ iy2:['Tvrdé a měkké i/y','c',n=>fromList(IY2,n).map(s=>gap(s,iyE(s)))],
+ uu:['Ú, nebo ů?','c',n=>fromList(UU,n).map(s=>gap(s,s[0]==='['?'Na začátku slova píšeme ú s čárkou.':'Uvnitř a na konci slova píšeme ů s kroužkem.',['ú','ů']))],
+ par:['Hra(d), nebo hra(t)?','c',n=>fromList(PAR,n).map(r=>{const a=r[0].match(/\[(.+)\]/)[1];return gap(r[0],`Pomůže jiný tvar: ${r[2]}.`,[a,r[1]].sort())})],
+ slab:['Slabiky','c',n=>fromList(SL,n).map(w=>{const k=w.split('-').length;return{q:`Kolik slabik má slovo *${w.replace(/-/g,'')}*?`,a:String(k),o:['1','2','3','4','5'].slice(k>3?1:0,k>3?5:4),e:`Vytleskej: ${w}. To ${k===1?'je 1 slabika':k<5?`jsou ${k} slabiky`:`je ${k} slabik`}.`}})]},
+5:{
+ cisla:['Velká čísla','m',(n,l)=>rep(n,()=>{const a=ri(2,9),b=ri(2,9),c=ri(2,9),d=ri(2,9),k=ri(12,95)*100+(l>1?ri(1,9)*10:0),j=ri(11,k/100-1)*100;return pick([
+  ()=>B(`${nf(k)} + ${nf(j)} =`,k+j,'Sčítej postupně tisíce, pak stovky a desítky.'),
+  ()=>B(`${nf(k+j)} − ${nf(j)} =`,k,`Zkouška: ${nf(k)} + ${nf(j)} = ${nf(k+j)}.`),
+  ()=>B(`${a*b+c} − ${a} · ${b} =`,c,`Násobení má přednost: ${a} · ${b} = ${a*b}.`),
+  ()=>B(`${a} · ${b} + ${c} · ${d} =`,a*b+c*d,`Nejdřív násobíme: ${a*b} + ${c*d}.`),
+  ()=>B(`${a} · (${b} + ${c}) =`,a*(b+c),`Nejdřív závorka: ${b} + ${c} = ${b+c}.`),
+  ()=>B(`_ · ${a} = ${nf(a*b*100)}`,b*100,`${nf(a*b*100)} : ${a} = ${b*100}`),
+  ()=>{const x=ri(12345,98765),y=pick([[100,'stovky'],[1000,'tisíce']]);return N(`Zaokrouhli ${nf(x)} na ${y[1]}.`,Math.round(x/y[0])*y[0],y[0]===100?'Rozhoduje číslice na místě desítek. Od 5 nahoru.':'Rozhoduje číslice na místě stovek. Od 5 nahoru.')},
+  ()=>{const r=ri(1,c-1),x=c*ri(4,9)+r;return N(`Jaký zbytek má dělení ${x} : ${c}?`,r,`${c} · ${(x-r)/c} = ${x-r}, do ${x} chybí ${r}.`)}])()})],
+ zlomky:['Zlomky','m',n=>rep(n,()=>{const q=pick([3,4,5,6,8,10]),p=ri(2,q-1),u=ri(3,12);return pick([
+  ()=>N(`Kolik je ${p}/${q} z čísla ${q*u}?`,p*u,`Jedna ${q}. část je ${q*u} : ${q} = ${u}. Krát ${p} je ${p*u}.`.replace(/Jedna \d+\. část/,`1/${q}`)),
+  ()=>N(`1/${q} čísla je ${u}. Jaké je celé číslo?`,q*u,`Celek má ${q} takových částí: ${q} · ${u} = ${q*u}.`),
+  ()=>{const a=ri(1,p-1);return C(`Kolik je ${a}/${q} + ${p-a}/${q}?`,`${p}/${q}`,[`${p}/${q*2}`,`${p+1}/${q}`,`${p-1}/${q}`],'Sčítáme jen čitatele, jmenovatel zůstává stejný.')},
+  ()=>N(`Pizza má ${q} stejných dílů. Snědli jsme ${p}/${q}. Kolik dílů zbylo?`,q-p,`${q} − ${p} = ${q-p}`),
+  ()=>C('Jaká část pruhu je vybarvená?',`${p}/${q}`,[...new Set([`${q-p}/${q}`,`${p}/${q+1}`,`${p-1}/${q}`])].filter(x=>x!==`${p}/${q}`),`Pruh je rozdělený na ${q} dílů. Počet vybarvených: ${p}.`.replace(/na ([34]) dílů/,'na $1 díly'),{f:['bar',p,q]})])()})],
+ jednotky:['Jednotky a čas','m',n=>rep(n,()=>{const a=ri(2,9),b=ri(1,9);return pick([
+  ()=>N(`${a} km ${b*50} m = _ m`,a*1000+b*50,'1 km = 1 000 m'),
+  ()=>N(`${a} m ${b*5} cm = _ cm`,a*100+b*5,'1 m = 100 cm'),
+  ()=>N(`${a} cm ${b} mm = _ mm`,a*10+b,'1 cm = 10 mm'),
+  ()=>N(`${a} kg ${b*50} g = _ g`,a*1000+b*50,'1 kg = 1 000 g'),
+  ()=>N(`${a} h ${b*5} min = _ min`,a*60+b*5,`1 h = 60 min, ${a} · 60 = ${a*60}`),
+  ()=>N(`${a} min ${b*5} s = _ s`,a*60+b*5,`1 min = 60 s, ${a} · 60 = ${a*60}`),
+  ()=>N(`${a*1000} kg = _ t`,a,'1 t = 1 000 kg'),
+  ()=>{const s=ri(8,18)*60+ri(1,11)*5,d=ri(7,30)*5,f=x=>Math.floor(x/60)+'.'+String(x%60).padStart(2,'0');return N(`Vlak vyjel v ${f(s)} a dojel v ${f(s+d)}. Kolik minut jel?`,d,`Počítej přes celou hodinu: ${60-s%60} min do ${f(s-s%60+60)}${d>60-s%60?`, pak ještě ${d-60+s%60} min`:''}.`.replace(/^.*$/,x=>d<60-s%60?`Odečti minuty: ${(s+d)%60} − ${s%60} = ${d}.`:x))}])()})],
+ slovni5:['Slovní úlohy','m',n=>rep(n,()=>{const a=ri(3,9),b=ri(6,12),k=ri(2,4),c=ri(12,30);return pick([
+  ()=>N(`Sešit stojí ${c} Kč. Paní učitelka koupila ${a+3} sešitů a platila pětistovkou. Kolik korun dostala zpět?`,500-c*(a+3),`${a+3} · ${c} = ${c*(a+3)}, 500 − ${c*(a+3)} = ${500-c*(a+3)}`),
+  ()=>N(`Adam má ${k}krát více známek než Bára. Dohromady mají ${b*(k+1)} známek. Kolik známek má Bára?`,b,`Všech dílů je ${k} + 1 = ${k+1}. ${b*(k+1)} : ${k+1} = ${b}`),
+  ()=>{const x=ri(20,60),y=ri(4,12)*2;return N(`Ve dvou krabicích je dohromady ${2*x+y} korálků. V první je o ${y} více než ve druhé. Kolik korálků je ve druhé krabici?`,x,`${2*x+y} − ${y} = ${2*x}, ${2*x} : 2 = ${x}`)},
+  ()=>N(`5 stejných čokolád stojí ${5*c} Kč. Kolik korun stojí ${a+3} takových čokolád?`,c*(a+3),`Jedna stojí ${5*c} : 5 = ${c} Kč. ${c} · ${a+3} = ${c*(a+3)}`),
+  ()=>{const s=ri(20,31),v=ri(5,9);return N(`V jednom autobusu je ${s+20} míst. Na výlet jede ${(s+20)*3-v} lidí ve třech autobusech. Kolik míst zůstane volných?`,v,`3 · ${s+20} = ${(s+20)*3}, ${(s+20)*3} − ${(s+20)*3-v} = ${v}`)},
+  ()=>N(`${k+1} zahradníci vysadí ${(k+1)*b} stromků za den. Kolik stromků vysadí za den 6 stejně pilných zahradníků?`.replace('5 zahradníci vysadí','5 zahradníků vysadí'),6*b,`Jeden vysadí ${(k+1)*b} : ${k+1} = ${b}. 6 · ${b} = ${6*b}`),
+  ()=>{const w=ri(15,40);return N(`Martin přečetl první den ${w} stran, druhý den dvakrát tolik a třetí den o ${a} stran méně než druhý den. Kolik stran přečetl celkem?`.replace(/o ([34]) stran méně/,'o $1 strany méně'),5*w-a,`${w} + ${2*w} + ${2*w-a} = ${5*w-a}`)}])()})],
+ geo:['Geometrie','m',n=>rep(n,()=>{const a=ri(3,12),b=ri(3,12)+(0),c=a===b?b+2:b;return pick([
+  ()=>N(`Obdélník má strany ${a} cm a ${c} cm. Kolik centimetrů měří jeho obvod?`,2*(a+c),`2 · (${a} + ${c}) = ${2*(a+c)}`),
+  ()=>N(`Obvod čtverce je ${4*a} cm. Kolik centimetrů měří jeho strana?`,a,`${4*a} : 4 = ${a}`),
+  ()=>N(`Obvod obdélníku je ${2*(a+c)} cm. Jedna strana měří ${a} cm. Kolik centimetrů měří druhá?`,c,`Polovina obvodu je ${a+c}. ${a+c} − ${a} = ${c}`),
+  ()=>N(`Trojúhelník má všechny strany stejně dlouhé. Obvod je ${3*a} cm. Kolik centimetrů měří jedna strana?`,a,`${3*a} : 3 = ${a}`),
+  ()=>{const w=ri(4,7),h=ri(3,5),x=ri(1,w-2),y=ri(1,h-1);return N('Kolik čtverečků zabírá žlutý útvar?',w*h-x*y,`Celý obdélník má ${w} · ${h} = ${w*h}. Chybí ${x} · ${y} = ${x*y}.`,{f:['grid',w,h,x,y]})},
+  ()=>{const w=ri(4,7),h=ri(3,5),x=ri(1,w-2),y=ri(1,h-1);return N('Strana čtverečku měří 1 cm. Kolik centimetrů je obvod žlutého útvaru?',2*(w+h),`Zub v rohu obvod nemění: 2 · (${w} + ${h}) = ${2*(w+h)}.`,{f:['grid',w,h,x,y]})},
+  ()=>{const r=ri(3,15);return pick([()=>N(`Kružnice má poloměr ${r} cm. Kolik centimetrů má průměr?`,2*r,'Průměr je dvakrát větší než poloměr.'),()=>N(`Kružnice má průměr ${2*r} cm. Kolik centimetrů má poloměr?`,r,'Poloměr je polovina průměru.')])()},
+  ()=>{const r=pick([['stěn','krychle',6],['hran','krychle',12],['vrcholů','krychle',8],['hran','kvádr',12],['vrcholů','kvádr',8],['stěn','kvádr',6]]);return N(`Kolik ${r[0]} má ${r[1]}?`,r[2],'Krychle i kvádr mají 6 stěn, 12 hran a 8 vrcholů.')}])()})],
+ rady:['Řady a úsudek','m',n=>rep(n,()=>{const a=ri(2,20),d=ri(3,9),e=ri(1,d-1),k=ri(4,9);return pick([
+  ()=>B([0,1,2,3].map(i=>a+i*d).join(', ')+', _',a+4*d,`Pokaždé přidáváme ${d}.`),
+  ()=>{const x=ri(2,6);return B([1,2,4,8].map(i=>x*i).join(', ')+', _',x*16,'Každé číslo je dvojnásobek předchozího.')},
+  ()=>B([a,a+d,a+d-e,a+2*d-e,a+2*d-2*e].join(', ')+', _',a+3*d-2*e,`Střídá se + ${d} a − ${e}.`),
+  ()=>B([a,a+1,a+3,a+6,a+10].join(', ')+', _',a+15,'Přidáváme postupně 1, 2, 3, 4, 5.'),
+  ()=>N(`Podél rovné cesty stojí ${k} stromů, mezi sousedními je vždy ${d} m. Kolik metrů je od prvního k poslednímu?`.replace('4 stromů','4 stromy').replace('stojí 4 stromy','stojí 4 stromy'),(k-1)*d,`Mezer je o jednu méně než stromů: ${k-1} · ${d} = ${(k-1)*d}`),
+  ()=>N(`Kolika řezy rozdělíme tyč na ${k} částí?`.replace('4 částí','4 části'),k-1,`Každý řez přidá jednu část, stačí ${k-1}.`),
+  ()=>{const s=ri(6,10),r=ri(2,4),m=ri(3,5);return N(`Tomášovi je ${s} let a jeho sestra je o ${r} roky mladší. Kolik let bude sestře za ${m} ${m===5?'let':'roky'}?`,s-r+m,`Sestře je ${s} − ${r} = ${s-r}. Za ${m} ${m===5?'let':'roky'} jí bude ${s-r+m}.`)},
+  ()=>{const x=ri(5,40);return N(`Myslím si číslo. Když ho vynásobím dvěma a přičtu ${d}, dostanu ${2*x+d}. Které číslo si myslím?`,x,`Jdi pozpátku: ${2*x+d} − ${d} = ${2*x}, ${2*x} : 2 = ${x}`)}])()})],
+ vyjm:['Vyjmenovaná slova','c',n=>fromList(VY,n).map(r=>gap(r[0],r[1],0,1))],
+ shoda:['Shoda podmětu s přísudkem','c',n=>fromList(SH,n).map(r=>gap(r[0],r[1],['i','y','a'],1))],
+ konc:['Koncovky i/y','c',n=>fromList(KO,n).map(r=>gap(r[0],r[1]))],
+ druhy:['Slovní druhy','c',n=>fromList(DR,n).map(r=>C(r[0],D[r[1]][0],mix(Object.keys(D).filter(k=>k!==r[1])).slice(0,3).map(k=>D[k][0]),D[r[1]][1]))],
+ vyznam:['Význam slov a přísloví','c',n=>fromList(SV,n).map(mc)],
+ sklad:['Stavba věty','c',n=>fromList(SK,n).map(mc)],
+ cteni:['Čtení s porozuměním','c',n=>mix(TX).flatMap(t=>t.slice(1).map(r=>({...mc(r),tx:t[0]}))).slice(0,n)]}};
+// ===== Angličtina =====
+const E2={
+ zvire:['Zvířata a příroda',`dog|pes|🐶
+cat|kočka|🐱
+horse|kůň|🐴
+cow|kráva|🐮
+pig|prase|🐷
+rabbit|králík|🐰
+fish|ryba|🐟
+bird|pták|🐦
+frog|žába|🐸
+elephant|slon|🐘
+monkey|opice|🐵
+lion|lev|🦁
+tree|strom|🌳
+flower|květina|🌸`],
+ jidlo:['Jídlo',`apple|jablko|🍎
+banana|banán|🍌
+pear|hruška|🍐
+strawberry|jahoda|🍓
+carrot|mrkev|🥕
+tomato|rajče|🍅
+bread|chléb|🍞
+cheese|sýr|🧀
+egg|vejce|🥚
+milk|mléko|🥛
+cake|dort|🎂
+ice cream|zmrzlina|🍦`],
+ telo:['Tělo a oblečení',`eye|oko|👁️
+ear|ucho|👂
+nose|nos|👃
+hand|ruka|✋
+leg|noha|🦵
+mouth|pusa|👄
+T-shirt|tričko|👕
+trousers|kalhoty|👖
+dress|šaty|👗
+socks|ponožky|🧦
+hat|klobouk|👒
+gloves|rukavice|🧤`],
+ skola:['Škola a hraní',`book|kniha|📖
+pencil|tužka|✏️
+ruler|pravítko|📏
+scissors|nůžky|✂️
+schoolbag|školní taška|🎒
+clock|hodiny|⏰
+chair|židle|🪑
+house|dům|🏠
+ball|míč|⚽
+car|auto|🚗
+bike|kolo|🚲
+teddy bear|medvídek|🧸`],
+ barvy:['Barvy, čísla, počasí',`red|červená|🟥
+blue|modrá|🟦
+green|zelená|🟩
+yellow|žlutá|🟨
+black|černá|⬛
+brown|hnědá|🟫
+three|tři|3
+five|pět|5
+seven|sedm|7
+eight|osm|8
+ten|deset|10
+sun|slunce|☀️
+rain|déšť|🌧️
+snow|sníh|❄️
+rainbow|duha|🌈`]};
+const pics=l=>n=>fromList(l,n).map(r=>{const o=mix(l.filter(x=>x!==r)).slice(0,3),e=`${r[0]} = ${r[1]}`;
+ return pick([()=>C('Jak se to řekne anglicky?',r[0],o.map(x=>x[0]),e,{pic:r[2]}),()=>C('Který obrázek k slovu patří?',r[2],o.map(x=>x[2]),e,{say:r[0],ob:1}),()=>C('Který obrázek k slovu patří?',r[2],o.map(x=>x[2]),e,{say:r[0],ob:1})])()});
+for(const k in E2)T[2]['en_'+k]=[E2[k][0],'a',pics(L(E2[k][1]))];
+
+const W5=[`pondělí|Monday
+středa|Wednesday
+čtvrtek|Thursday
+sobota|Saturday
+včera|yesterday
+zítra|tomorrow
+leden|January
+srpen|August`,`knihovna|library
+nemocnice|hospital
+nádraží|railway station
+obchod|shop
+most|bridge
+ulice|street
+kostel|church
+letiště|airport`,`počasí|weather
+zataženo|cloudy
+větrno|windy
+slunečno|sunny
+mlha|fog
+bouřka|storm`,`kuchyně|kitchen
+ložnice|bedroom
+koupelna|bathroom
+zahrada|garden
+okno|window
+dveře|door`,`bratranec|cousin
+teta|aunt
+strýc|uncle
+dcera|daughter
+syn|son
+babička|grandmother`,`snídaně|breakfast
+oběd|lunch
+večeře|dinner
+polévka|soup
+kuře|chicken
+brambory|potatoes
+zelenina|vegetables`,`plavat|swim
+běhat|run
+kreslit|draw
+číst|read
+psát|write
+spát|sleep
+vařit|cook`,`starý|old
+rychlý|fast
+drahý|expensive
+levný|cheap
+těžký (o úloze)|difficult
+hladový|hungry
+unavený|tired`].map(L);
+const EB=L(`I _ ten years old.|am|is;are|Po I je vždy am.
+My brother _ at school.|is|am;are|My brother = he, proto is.
+We _ very tired today.|are|is;am|Po we je are.
+_ your parents at home?|Are|Is;Am|Your parents = they, otázka začíná Are.
+She _ got a new bike.|has|have;is|Po he, she, it je has got.
+They _ got two cats.|have|has;are|Po they je have got.
+Has Tom got a dog? No, he _.|hasn't|haven't;isn't|Krátká odpověď opakuje has: No, he hasn't.
+Birds _ fly.|can|are;have|Can znamená umět, za ním je sloveso bez to.
+He can _ very well.|swim|swims;to swim|Po can je základní tvar slovesa.
+You _ eat in the library. It is not allowed.|mustn't|must;can|Mustn't znamená nesmíš.
+I _ wear glasses. I can't see without them.|must|mustn't;can't|Must znamená muset.
+She _ to get up at six every day.|has|must;can|Have to = muset. Po she je has to.
+There _ a book on the table.|is|are;has|Jedna kniha: there is.
+There _ five chairs in the room.|are|is;have|Více židlí: there are.
+The dogs _ in the garden.|are|is;am|The dogs = they, proto are.`);
+const EP=L(`She _ tennis every Friday.|plays|play;playing|Přítomný čas prostý: po he, she, it přidáme -s.
+We _ to school by bus every day.|go|goes;going|Po we je sloveso bez -s.
+_ you like pizza?|Do|Does;Are|Otázka s you začíná Do.
+_ your sister like music?|Does|Do;Is|Your sister = she, otázka začíná Does.
+I _ like fish.|don't|doesn't;am not|Zápor po I je don't.
+He _ eat meat.|doesn't|don't;isn't|Zápor po he je doesn't.
+Does she play the piano? Yes, she _.|does|do;is|Krátká odpověď opakuje does.
+Look! The baby _.|is sleeping|sleeps;sleep|Děje se to právě teď: is + -ing.
+Be quiet, please. I _ a book.|am reading|read;reads|Děje se to právě teď: am + -ing.
+What are you _ now?|doing|do;does|Průběhový čas: are + -ing.
+They _ football at the moment.|are playing|plays;play|At the moment znamená právě teď.
+My dad _ TV every evening.|watches|watch;watching|Po ch přidáváme -es: watches.
+Tom usually _ up at seven.|gets|get;getting|Tom = he, proto gets.
+Listen! Somebody _.|is singing|sing;are singing|Somebody je jednotné číslo, děje se to teď.`);
+const EM=L(`I _ at home yesterday.|was|were;am|Minulý čas od am je was.
+They _ in London last year.|were|was;are|Minulý čas od are je were.
+_ you at school yesterday?|Were|Was;Are|Otázka v minulém čase s you: Were.
+We _ a dog when I was small.|had|have;has|Minulý čas od have je had.
+She _ her grandma last Sunday.|visited|visits;visit|Pravidelné sloveso v minulosti: -ed.
+Yesterday we _ football.|played|play;plays|Yesterday znamená včera: play + -ed.
+He _ TV last night.|watched|watches;watch|Pravidelné sloveso v minulosti: -ed.
+They _ to music an hour ago.|listened|listen;listens|Ago znamená před: minulý čas.
+I _ help you tomorrow.|will|was;did|Budoucí čas tvoříme pomocí will.
+It will _ tomorrow.|rain|rains;rained|Po will je základní tvar slovesa.
+She _ be ten next year.|will|was;is|Next year znamená příští rok: will.
+The film _ very funny. I laughed a lot.|was|were;be|The film = it, minulý čas was.`);
+const EG=L(`I have got _ apple.|an|a;two|Apple začíná samohláskou, proto an.
+She is _ teacher.|a|an;the two|Teacher začíná souhláskou, proto a.
+Jaké je množné číslo slova „child“?|children|childs;childrens|Nepravidelné množné číslo.
+Jaké je množné číslo slova „mouse“?|mice|mouses;mouse|Nepravidelné množné číslo.
+Jaké je množné číslo slova „foot“?|feet|foots;feets|Nepravidelné množné číslo.
+Jaké je množné číslo slova „man“?|men|mans;mens|Nepravidelné množné číslo.
+Jaké je množné číslo slova „box“?|boxes|boxs;boxies|Po x přidáváme -es.
+Jaké je množné číslo slova „baby“?|babies|babys;babyes|Po souhlásce se y mění na -ies.
+This is Eva. _ brother is five.|Her|His;She|Eva je ona: její = her.
+This is Tom. I like _.|him|he;his|Po slovese je him: mám ho rád.
+We have a dog. _ dog is black.|Our|Us;We|Náš = our.
+Give the book to _, please.|me|I;my|Po předložce je me.
+_ shoes over there are new.|Those|That;This|Tamty (více věcí daleko) = those.
+_ is my bag here.|This|These;Those|Jedna věc blízko = this.
+Jak řekneš „Petrovo kolo“?|Peter's bike|Peters bike;bike Peter's|Přivlastnění tvoříme pomocí 's.`);
+const EO=L(`_ is your name?|What|Who;Where|Ptáme se: jaké je tvoje jméno, What.
+_ do you live? In Prague.|Where|When;Who|Odpověď je místo: Where.
+_ is your birthday? In May.|When|Where;Who|Odpověď je čas: When.
+_ is that man? He is my uncle.|Who|When;Where|Ptáme se na osobu: Who.
+_ are you sad? Because I lost my key.|Why|Who;Where|Odpověď začíná because: Why.
+How _ books have you got?|many|much;old|Knihy se dají počítat: many.
+How _ milk do you want?|much|many;old|Mléko se nedá počítat: much.
+My birthday is _ July.|in|on;at|U měsíců je in.
+School starts _ eight o'clock.|at|in;on|U hodin je at.
+We have English _ Monday.|on|in;at|U dnů je on.
+Která věta je správně?|I always get up early.|I get always up early.;Always I up get early.|Always stojí před významovým slovesem.
+Která věta je správně?|She is often late.|She often is late.;Often late she is.|Po slovese být stojí often až za ním.
+Která věta je správně?|I like my new school.|I my new school like.;Like I my new school.|Pořádek slov: kdo, sloveso, co.
+Která věta je správně?|Where do you live?|Where you live?;Where live you?|Otázka potřebuje pomocné sloveso do.
+Kočka je pod stolem: The cat is _ the table.|under|on;next to|Pod = under.
+Banka je vedle školy: The bank is _ the school.|next to|under;into|Vedle = next to.`);
+const EF=L(`Co odpovíš na „Thank you“?|You're welcome.|Yes, please.;Excuse me.;Good luck.|You're welcome znamená není zač.
+Co řekneš, když do někoho omylem strčíš?|I'm sorry.|Congratulations!;You're welcome.;See you.|I'm sorry je omluva.
+Co odpovíš na „How are you?“|I'm fine, thanks.|I'm ten.;I'm Tom.;Yes, I am.|How are you znamená jak se máš.
+Co odpovíš na „How old are you?“|I'm ten.|I'm fine.;It's ten o'clock.;I've got ten.|How old znamená kolik ti je let.
+Jak slušně požádáš o vodu?|Can I have some water, please?|Give me water!;Do you like water?;I am water.|Can I have …, please? je zdvořilá žádost.
+Co popřeješ k narozeninám?|Happy birthday!|Merry Christmas!;Good night!;Get well soon!|Happy birthday znamená všechno nejlepší k narozeninám.
+Co popřeješ nemocnému kamarádovi?|Get well soon!|Happy New Year!;Congratulations!;Well done!|Get well soon znamená brzy se uzdrav.
+Kamarád vyhrál závod. Co mu řekneš?|Congratulations!|I'm sorry.;Get well soon!;Excuse me.|Congratulations znamená blahopřeju.
+Co řekneš před spaním?|Good night!|Good morning!;Good afternoon!;Hello!|Good night znamená dobrou noc.
+Jak oslovíš cizího člověka, když se chceš zeptat na cestu?|Excuse me.|Goodbye.;Congratulations.;Good night.|Excuse me znamená promiňte.
+Co znamená „What time is it?“|Kolik je hodin?|Kdy přijdeš?;Jaké je počasí?;Máš čas?|Ptáme se na čas.
+Co znamená „See you tomorrow!“|Uvidíme se zítra!|Viděl jsem tě včera.;Přijď pozdě.;Podívej se ráno.|Tomorrow znamená zítra.`);
+const ES=L(`My sister has got long hair and blue eyes.|Sestra má dlouhé vlasy a modré oči.|Sestra má krátké vlasy a modré oči.;Sestra má dlouhé vlasy a hnědé oči.
+We go swimming every Saturday.|Každou sobotu chodíme plavat.|Každou neděli chodíme plavat.;V sobotu jsme byli plavat.
+The library is next to the post office.|Knihovna je vedle pošty.|Knihovna je naproti poště.;Pošta je v knihovně.
+It was cold and windy yesterday.|Včera bylo chladno a větrno.|Zítra bude chladno a větrno.;Včera bylo teplo a větrno.
+Can you open the window, please?|Můžeš prosím otevřít okno?|Můžeš prosím zavřít okno?;Můžeš prosím otevřít dveře?
+There are thirteen girls in our class.|V naší třídě je třináct dívek.|V naší třídě je třicet dívek.;V naší třídě je třináct kluků.
+He doesn't like tomatoes.|Nemá rád rajčata.|Má rád rajčata.;Nemá rád brambory.
+Our train leaves at half past six.|Vlak nám odjíždí v půl sedmé.|Vlak nám odjíždí v půl šesté.;Vlak nám odjíždí v šest.
+I will call you after dinner.|Zavolám ti po večeři.|Zavolám ti před večeří.;Volal jsem ti po večeři.
+My grandparents live in a small village.|Prarodiče bydlí v malé vesnici.|Prarodiče bydlí ve velkém městě.;Rodiče bydlí v malé vesnici.
+Don't forget your umbrella, it is raining.|Nezapomeň si deštník, prší.|Nezapomeň si bundu, sněží.;Ztratil jsem deštník, když pršelo.
+She was ill last week.|Minulý týden byla nemocná.|Tento týden je nemocná.;Minulý týden byla na výletě.`);
+Object.assign(T[5],{
+ en_slov:['Slovíčka','a',n=>rep(n,()=>{const g=pick(W5),r=pick(g),o=mix(g.filter(x=>x!==r)).slice(0,3),e=`${r[1]} = ${r[0]}`;return ri(0,1)?C(`Jak se anglicky řekne „${r[0]}“?`,r[1],o.map(x=>x[1]),e):C(`Co znamená „${r[1]}“?`,r[0],o.map(x=>x[0]),e,{say:r[1],show:1})})],
+ en_byt:['Být, mít, umět, muset','a',n=>fromList(EB,n).map(mc)],
+ en_prit:['Přítomný čas','a',n=>fromList(EP,n).map(mc)],
+ en_min:['Minulý čas a will','a',n=>fromList(EM,n).map(mc)],
+ en_gram:['Členy, množné číslo, zájmena','a',n=>fromList(EG,n).map(mc)],
+ en_otaz:['Otázky a stavba věty','a',n=>fromList(EO,n).map(mc)],
+ en_fraz:['Zdvořilost a rozhovor','a',n=>fromList(EF,n).map(mc)],
+ en_posl:['Poslech vět','a',n=>fromList(ES,n).map(r=>C('Co věta znamená?',r[1],r[2].split(';'),r[0],{say:r[0]}))]});
+</script>
+<script id="game">
+{
+const app=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rich=s=>esc(s).replace(/\*(.+?)\*/g,'<mark>$1</mark>').replace(/_+/g,'<mark>&nbsp;?&nbsp;</mark>');
+const G={2:{h:'druha',n:'2. třída'},5:{h:'pata',n:'5. třída'}},LEN=10;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+const blank=()=>({st:{},w:[],miss:[],days:{}});
+const P=Object.assign({2:blank(),5:blank()},ls.get('rychlik')||{});
+let R=ls.get('rychlik-jizda'),view='',timer=0,spoken=null,offline=false,shown=null,msg='';
+const save=()=>{ls.set('rychlik',P);ls.set('rychlik-jizda',R)};
+const day=()=>{const d=new Date;return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const rate=(g,t)=>{const s=(P[g].st[t]||'').slice(-20);return s?[...s].filter(c=>c==='1').length/s.length:null};
+const lvl=(g,t)=>{const s=(P[g].st[t]||'').slice(-10);const k=[...s].filter(c=>c==='1').length;return s.length<10?1:k>8?3:k>6?2:1};
+
+// ----- kresby -----
+const COL=['#0a7ea4','#e8772e','#2f8f5b','#7a4fa3','#c2185b','#2457a6','#b8860b'];
+const wh=(x,r=8)=>`<circle cx="${x}" cy="0" r="${r}" fill="#1b2430"/><circle cx="${x}" cy="0" r="${r*.45}" fill="#c9d3dc"/>`;
+const wagon=(g,t,x)=>{const ks=Object.keys(T[g]),i=Math.max(0,ks.indexOf(t)),c=COL[i%COL.length],kd=(T[g][t]||[])[1],m=kd==='m';if(kd==='a')return`<g transform="translate(${x} 0)"><rect x="-6" y="-13" width="8" height="4" fill="#1b2430"/><rect x="2" y="-58" width="52" height="49" rx="6" fill="#c8102e"/><path d="M2-35h52" stroke="#fff" stroke-width="3"/><path d="M8-52h11v11H8zM23-52h11v11H23zM38-52h11v11H38zM8-29h11v11H8zM23-29h11v11H23zM38-29h11v11H38z" fill="#fff6c9"/><rect x="2" y="-15" width="52" height="6" fill="#1d3f8f"/>${wh(14)}${wh(42)}</g>`;
+ return`<g transform="translate(${x} 0)"><rect x="-6" y="-13" width="8" height="4" fill="#1b2430"/>${m?`<path d="M6-34q7-13 15-5q7-11 15 0q9-8 14 5z" fill="#3a3f4a"/><path d="M2-34h52l-4 25H6z" fill="${c}"/><path d="M2-34h52l-1 6H3z" fill="#fff" opacity=".35"/>`:`<rect x="2" y="-44" width="52" height="35" rx="5" fill="${c}"/><rect x="0" y="-48" width="56" height="7" rx="3.5" fill="#e9eef2"/><path d="M8-36h11v12H8zM23-36h11v12H23zM38-36h11v12H38z" fill="#fff6c9"/><rect x="2" y="-17" width="52" height="8" fill="#000" opacity=".16"/>`}${wh(14)}${wh(42)}</g>`};
+const loco=g=>g==5?`<path d="M0-10V-42q0-6 6-6h54q14 0 24 20l5 11q2 7-6 7z" fill="#d7263d"/><path d="M0-22h88l1 5q2 7-6 7H0z" fill="#8f1023"/><path d="M57-43q12 0 19 15H57z" fill="#bfe8f7"/><path d="M8-40h12v11H8zM25-40h12v11H25zM42-40h10v11H42z" fill="#bfe8f7"/><path d="M0-25h83" stroke="#fff" stroke-width="3"/><path d="M22-48l8-9 8 9M20-58h20" fill="none" stroke="#1b2430" stroke-width="2.5"/><circle cx="84" cy="-20" r="3" fill="#fff6c9"/>${wh(16)}${wh(36)}${wh(68)}`
+:`<path d="M63-40h11l3-19H60z" fill="#1b2430"/><g fill="#fff" opacity=".85"><circle cx="62" cy="-68" r="7"/><circle cx="50" cy="-76" r="10"/><circle cx="33" cy="-83" r="8"/></g><rect x="26" y="-40" width="56" height="28" rx="13" fill="#d7263d"/><path d="M28-20h54q-2 8-13 8H28z" fill="#8f1023"/><path d="M2-10v-46h29v46z" fill="#d7263d"/><rect x="-3" y="-62" width="39" height="8" rx="4" fill="#ffd21f"/><rect x="8" y="-49" width="17" height="16" rx="3" fill="#bfe8f7"/><path d="M46-40v28M58-40v28" stroke="#ffd21f" stroke-width="3"/><circle cx="73" cy="-29" r="2.6" fill="#14263d"/><path d="M69-22q5 4 9-1" stroke="#14263d" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M82-12h9l-5 9h-9z" fill="#1b2430"/>${wh(16,11)}${wh(45)}${wh(67)}`;
+const rail=(y,w)=>`<path d="M0 ${y+4}H${w}" stroke="#6b5a48" stroke-width="7" stroke-dasharray="6 8"/><path d="M0 ${y}H${w}" stroke="#48535f" stroke-width="3"/>`;
+const land=`<circle cx="172" cy="122" r="27" fill="var(--sun)"/><path d="M0 150q60-46 130-20t140-14 130 14v130H0z" fill="var(--hill)"/><path d="M0 172q80-30 170-6t230-14v90H0z" fill="var(--hill2)"/><g fill="light-dark(#fff,#c8d2e6)"><path d="M246 164v-30h16v30z"/><path d="M262 144h32v20h-32z"/></g><path d="M243 134l11-22 11 22zM259 146l5-11h27l6 11z" fill="#c0432f"/><path d="M0 178q110-16 220-4t180-4v110H0z" fill="var(--field)"/><path d="M0 196q120-14 400 4v8Q140 196 0 206zM0 236q180 10 400-6v8q-220 16-400 8z" fill="var(--field2)" opacity=".55"/><g fill="var(--hill2)"><path d="M36 180q-16-4-13-20 1-15 14-16 14 1 14 17 1 14-15 19z"/><path d="M34 176h5v12h-5z"/><path d="M356 180q-15-4-12-18 1-14 13-15 13 1 13 16 0 13-14 17z"/><path d="M354 176h5v12h-5z"/></g>`;
+const scene=g=>`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${land}${rail(238,400)}<g transform="translate(0 228)">${g?`${wagon(g,Object.keys(T[g])[0],112)}${wagon(g,Object.keys(T[g])[g==2?5:9],174)}<g transform="translate(236 0)">${loco(g)}</g>`:`<g transform="translate(84 0)">${loco(2)}</g>${wagon(2,'soucet',22)}<g transform="translate(228 0)">${loco(5)}</g>`}</g></svg>`;
+const fig=f=>{const[k,...v]=f;const n=v.map(Number);
+ if(k==='clock'){const[h,m]=n,p=(a,r)=>`${80+r*Math.sin(a)} ${80-r*Math.cos(a)}`;return`<svg class="fig" width="176" height="176" viewBox="0 0 160 160" role="img" aria-label="Ciferník hodin"><circle cx="80" cy="80" r="75" fill="#fff" stroke="#d7263d" stroke-width="7"/>${[...Array(12)].map((_,i)=>{const a=(i+1)*Math.PI/6;return`<text x="${80+58*Math.sin(a)}" y="${86-58*Math.cos(a)}" text-anchor="middle" font-size="17" font-weight="800" fill="#14263d">${i+1}</text>`}).join('')}<path d="M80 80L${p((h%12+m/60)*Math.PI/6,31)}" stroke="#14263d" stroke-width="8" stroke-linecap="round"/><path d="M80 80L${p(m*Math.PI/30,47)}" stroke="#d7263d" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="80" r="6" fill="#14263d"/></svg>`}
+ if(k==='bar'){const[p,q]=n;return`<svg class="fig" width="300" height="56" viewBox="0 0 300 56" role="img" aria-label="Pruh rozdělený na stejné díly">${[...Array(q)].map((_,i)=>`<rect x="${2+i*296/q}" y="3" width="${296/q}" height="50" fill="${i<p?'#ffd21f':'#fff'}" stroke="#14263d" stroke-width="2.5"/>`).join('')}</svg>`}
+ if(k==='grid'){const[w,h,x,y]=n,s=30;let o='';for(let r=0;r<h;r++)for(let c=0;c<w;c++)o+=`<rect x="${3+c*s}" y="${3+r*s}" width="${s}" height="${s}" fill="${c>=w-x&&r<y?'none':'#ffd21f'}" stroke="${c>=w-x&&r<y?'var(--line)':'#14263d'}" stroke-width="1.5"/>`;return`<svg class="fig" width="${w*s+6}" height="${h*s+6}" viewBox="0 0 ${w*s+6} ${h*s+6}" role="img" aria-label="Útvar ve čtvercové síti">${o}</svg>`}return''};
+const train=g=>{const w=P[g].w.slice(-30),W=Math.max(w.length*62+130,innerWidth);return`<div class="tr" tabindex="0" aria-label="Tvůj vlak"><svg width="${W}" viewBox="0 0 ${W} 92">${rail(84,W)}<g transform="translate(10 74)">${w.map((t,i)=>wagon(g,t,i*62)).join('')}<g transform="translate(${w.length*62} 0)">${loco(g)}</g></g></svg></div>`};
+
+// ----- jízda -----
+const isMix=t=>t==='mix'||t==='mixen',mixOf=(g,t)=>Object.keys(T[g]).filter(k=>(T[g][k][1]==='a')===(t==='mixen'));
+const qk=q=>[q.q,q.a,q.say,q.pic].join('|');
+const start=(g,t)=>{let q;const tag=(l,t)=>l.map(x=>({...x,t}));
+ if(isMix(t)){const ks=mixOf(g,t),old=mix(P[g].miss.filter(m=>ks.includes(m.t))).slice(0,3),bag=ks.flatMap(k=>{const r=rate(g,k);return Array((r===null?3:r<.6?5:r<.85?3:1)*(g==5&&T[g][k][1]==='m'?2.3:1)*3|0).fill(k)});q=old.slice();
+  for(let i=0;q.length<LEN&&i<60;i++){const k=pick(bag),x=tag(T[g][k][2](1,lvl(g,k)),k)[0];if(!q.some(y=>qk(y)===qk(x)))q.push(x)}q=mix(q)}
+ else q=tag(T[g][t][2](LEN,lvl(g,t)),t);
+ R={g,t,qs:q,n:q.length,i:0,done:0,ok:0,bad:[],inp:'',ans:null,end:0};msg='';shown=null;save();show('ride')};
+const answer=v=>{if(!R||R.ans!==null||R.end)return;const q=R.qs[R.i],ok=v===q.a,p=P[R.g];R.ans=v;
+ if(!q.rep){p.st[q.t]=((p.st[q.t]||'')+(ok?1:0)).slice(-40);if(ok)R.ok++;else{R.bad.push(q);R.qs.push({...q,rep:1})}}
+ const same=m=>qk(m)===qk(q);
+ if(ok&&!q.rep)p.miss=p.miss.filter(m=>!same(m));else if(!ok&&!p.miss.some(same)){const{rep:_,...c}=q;p.miss=[...p.miss,c].slice(-25)}
+ if(ok||q.rep)R.done++;
+ save();draw();if(ok)timer=setTimeout(next,1000)};
+const next=()=>{clearTimeout(timer);if(!R||R.ans===null)return;R.i++;shown=null;au.pause();R.inp='';R.ans=null;
+ if(R.i>=R.qs.length){R.end=1;const p=P[R.g];const best=isMix(R.t)?pick(mixOf(R.g,R.t)):R.t;p.w=[...p.w,best].slice(-400);p.km=(p.km||0)+R.n;p.days[day()]=(p.days[day()]||0)+1}
+ save();draw();scrollTo(0,0)};
+// České nahrávky: hlas-cs.json = {text: mp3 v base64}
+let CS=null;const csUrl={};
+const csText=q=>['iy2','uu','par'].includes(q.t)?q.q.replace('_',q.a):q.t==='slab'?(q.q.match(/\*(.+?)\*/)||[])[1]:q.t==='slovni2'?q.q:null;
+const csHas=q=>!!CS&&Object.hasOwn(CS,csText(q)||'');
+const loadCs=()=>{if(CS||loadCs.p)return;loadCs.p=fetch('hlas-cs.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{CS=j;if(view==='ride')draw()}).catch(()=>{loadCs.p=null})};
+const say=q=>{const k=csText(q);csUrl[k]??=b64(CS[k]);au.src=csUrl[k];au.play().catch(()=>{})};
+const slug=t=>t.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+// Anglické nahrávky: hlas-en.json = {slug: mp3 v base64}. EN: null = načítá se, false = nejde načíst
+let EN=null;const enUrl={},au=new Audio(),b64=(x)=>URL.createObjectURL(new Blob([Uint8Array.from(atob(x),c=>c.charCodeAt(0))],{type:'audio/mpeg'}));
+const loadEn=()=>{if(EN||loadEn.p)return;loadEn.p=fetch('hlas-en.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{EN=j;const q=view==='ride'&&R&&!R.end&&R.qs[R.i];if(q&&q.say&&R.ans===null&&loadEn.want===q.say)sayEn(q.say);else if(q)draw()}).catch(()=>{EN=false;loadEn.p=null;if(view==='ride')draw()})};
+const sayEn=t=>{const k=slug(t);loadEn.want=t;if(!EN||!EN[k])return;enUrl[k]??=b64(EN[k]);au.src=enUrl[k];au.play().catch(()=>{})};
+const canSay=()=>EN!==false;
+
+// ----- obrazovky -----
+const V={
+home:()=>`<div class="sc home">${scene()}<div class="t"><h1>Školní rychlík</h1><p style="font-weight:700">Deset úloh, jedna jízda, nový vagon.</p></div></div><div class="b"><div class="two">${[2,5].map(g=>`<button class="who" data-a="go" data-v="${G[g].h}">${G[g].n}<small>${P[g].w.length?pl(P[g].w.length,'vagon','vagony','vagonů'):'Nastoupit'}</small></button>`).join('')}</div><p style="text-align:center;margin-top:16px"><button class="lk" data-a="go" data-v="rodice">Přehled pro rodiče</button></p>${offline?'<p class="note" style="text-align:center">Hra je uložená v telefonu, jede i bez internetu.</p>':''}</div>`,
+menu:g=>{const p=P[g],sec=m=>Object.entries(T[g]).filter(e=>e[1][1]===m).map(([k,t])=>{const r=rate(g,k);return`<button data-a="start" data-v="${k}">${esc(t[0])}<span class="dots" role="img" aria-label="${r===null?'zatím nezkoušeno':'úspěšnost '+Math.round(r*100)+' %'}">${[.2,.4,.6,.8,.95].map(x=>`<i class="${r!==null&&r>=x?'y':''}"></i>`).join('')}</span></button>`}).join('');
+ return`<div class="sc top">${scene(g)}<div class="t top2"><h2>${G[g].n}</h2><button class="lk" data-a="go" data-v="">Změnit třídu</button></div></div><div class="b">${R&&!R.end&&R.g==g?`<button class="go" data-a="resume">Pokračovat v jízdě</button><p style="text-align:center"><button class="lk" data-a="start" data-v="mix">Začít novou smíšenou jízdu</button></p>`:`<button class="go" data-a="start" data-v="mix">Smíšená jízda</button><p class="note" style="text-align:center">Matematika a čeština, hlavně to, co ti zatím jde hůř.</p>`}<h3>Matematika</h3><div class="tp">${sec('m')}</div><h3>Čeština</h3><div class="tp">${sec('c')}</div><h3>Angličtina</h3><button class="sec" style="width:100%;margin-bottom:10px" data-a="start" data-v="mixen">Smíšená angličtina</button><div class="tp">${sec('a')}</div><h3>Tvůj vlak: ${pl(p.w.length,'vagon','vagony','vagonů')}, ${nf(p.km||0)} km</h3></div>${train(g)}`},
+ride:()=>{if(R.end)return V.end();const q=R.qs[R.i],a=R.ans,ok=a===q.a,x=26+Math.min(1,R.done/R.n)*250;
+ const sh=q.o&&q.o.every(o=>o.length<=3),cls=q.ob?'op s ob':sh?(q.o.length===3?'op s3':'op s'):'op';
+ return`<div class="sc play"><svg viewBox="0 86 400 174" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${land}${rail(238,400)}<path d="M374 232v-52" stroke="#48535f" stroke-width="4"/><path d="M374 180h-26v18h26z" fill="#d7263d"/><g id="lo" style="transform:translate(${x}px,228px)">${loco(R.g)}</g></svg><div class="t top2" style="padding-top:10px"><span style="font-weight:800;background:var(--paper);border-radius:12px;padding:6px 12px">${q.rep?'Oprava':`${Math.min(R.i+1,R.n)} z ${R.n}`}</span><button class="x" data-a="quit" aria-label="Ukončit jízdu">×</button></div></div>
+ <div class="b" aria-live="polite">${q.tx?`<div class="read">${rich(q.tx)}</div>`:''}${q.f?fig(q.f):''}${q.pic?`<div class="pic">${esc(q.pic)}</div>`:''}${q.say?`${!canSay()||q.show||a!==null||shown===R.i?`<div class="q big" lang="en" style="${q.say.length>16?'font-size:24px':''}">${esc(q.say)}</div>`:''}${canSay()?`<p class="au"><button class="sec" data-a="en">Přehrát anglicky</button>${q.show||a!==null||shown===R.i?'':'<button class="lk" data-a="txt">Ukázat text</button>'}</p>`:''}`:''}<div class="q ${q.big?'big':''}">${rich(q.q)}</div>${csHas(q)?'<p class="au"><button class="sec" data-a="say">Přečíst nahlas</button></p>':''}
+ ${q.o?`<div class="${cls}">${q.o.map((o,i)=>`<button data-a="opt" data-v="${i}" ${a!==null?'disabled':''} class="${a===null?'':o===q.a?'y':o===a?'n':''}">${esc(o)}</button>`).join('')}</div>`:`<div class="in ${a===null?'':ok?'y':'n'}">${esc(nf(a===null?R.inp:a))||'&nbsp;'}</div>${a===null?`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-a="key" data-v="${k}">${k}</button>`).join('')}<button data-a="key" data-v="b" aria-label="Smazat">⌫</button><button data-a="key" data-v="0">0</button><button class="ok" data-a="key" data-v="ok">OK</button></div>`:''}`}
+ ${a===null?'':ok?'<div class="fb y">Správně!</div>':`<div class="fb"><b>Správná odpověď: ${esc(q.o?q.a:nf(q.a))}</b><p>${esc(q.e)}</p></div><button class="go" data-a="next">Rozumím, dál</button>`}</div>`},
+end:()=>{const g=R.g,all=R.ok===R.n;return`<div class="sc top">${scene(g)}<div class="t"><h2>${all?'Bez jediné chyby!':'Jsi v cíli!'}</h2><p style="font-weight:700">Napoprvé správně ${R.ok} z ${R.n}. Máš nový vagon.</p></div></div>${train(g)}<div class="b"><button class="go" data-a="start" data-v="${R.t}">Ještě jedna jízda</button><p style="text-align:center"><button class="lk" data-a="quit">Vybrat jiné téma</button></p>${R.bad.length?`<h3>Na co se ještě podívat</h3>${R.bad.map(q=>`<div class="row"><span>${rich(q.f&&q.f[0]==='clock'?'Hodiny':q.say||(q.pic?q.pic:q.q))}</span><b>${esc(q.o?q.a:nf(q.a))}</b><span class="note" style="grid-column:1/-1">${esc(q.e)}</span></div>`).join('')}`:''}</div>`},
+rodice:()=>`<div class="b" style="padding-top:22px"><div class="top2"><h2>Přehled pro rodiče</h2><button class="lk" data-a="go" data-v="">Zpět</button></div><p class="note">Ukazuje jen to, co se hrálo na tomto zařízení. Úspěšnost je z posledních 20 odpovědí napoprvé.</p>
+${[2,5].map(g=>{const r=Object.entries(T[g]).map(([k,t])=>[t[0],rate(g,k)]).filter(x=>x[1]!==null).sort((a,b)=>a[1]-b[1]);const wk=[...Array(7)].reduce((s,_,i)=>{const d=new Date;d.setDate(d.getDate()-i);return s+(P[g].days[`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`]||0)},0);
+return`<h3>${G[g].n}</h3><p>Za posledních 7 dní: ${pl(wk,'jízda','jízdy','jízd')}.</p>${r.length?r.map(([n,v])=>`<div class="row"><span>${esc(n)}</span><b>${Math.round(v*100)} %</b><div class="bar"><i class="${v<.7?'w':''}" style="width:${Math.round(v*100)}%"></i></div></div>`).join(''):'<p class="note">Zatím bez odpovědí. Po první jízdě se tu objeví témata od nejslabšího.</p>'}`}).join('')}
+<h3>Zvuk</h3><p class="note">Angličtinu čtou nahrávky vytvořené počítačovým hlasem Cori (en_GB, Piper). Vychází z datové sady <a href="https://www.openslr.org/109/" style="color:inherit">Hi-Fi Multi-Speaker English TTS</a>, NVIDIA Corporation, licence <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>. Češtinu pro 2. třídu čte počítačový hlas <a href="https://huggingface.co/Supertone/supertonic-3" style="color:inherit">Supertonic 3</a>.</p><h3>Záloha postupu</h3><p class="note">Prohlížeč může postup časem smazat. Kód si zkopírujte třeba do poznámek, vložením ho obnovíte i na jiném mobilu.</p><button class="sec" data-a="copy">Zkopírovat kód</button><p><label for="kod">Kód zálohy</label></p><textarea id="kod" autocomplete="off" spellcheck="false"></textarea><p><button class="sec" data-a="load">Obnovit z kódu</button></p><p role="status" id="msg" style="font-weight:800">${esc(msg)}</p></div>`};
+const draw=()=>{const f=document.activeElement?.dataset?.a==='key'?document.activeElement.dataset.v:null;const old=document.getElementById('lo')?.style.transform;
+ app.innerHTML=view==='ride'&&R?V.ride():view==='rodice'?V.rodice():view==='2'||view==='5'?V.menu(+view):V.home();
+ const lo=document.getElementById('lo');if(lo&&old&&old!==lo.style.transform){const n=lo.style.transform;lo.style.transform=old;lo.getBoundingClientRect();lo.style.transform=n}
+ if(f)app.querySelector(`[data-a=key][data-v="${f}"]`)?.focus();
+ if(view==='ride'&&R&&!R.end&&canSay()){const q=R.qs[R.i];if(q.say&&R.ans===null&&spoken!==q){spoken=q;sayEn(q.say)}}
+ const tr=app.querySelector('.tr');if(tr)tr.scrollLeft=1e6};
+const show=v=>{clearTimeout(timer);au.pause();view=v;if(v==='2'||v==='5'||v==='ride')loadEn();if(v==='2'||(v==='ride'&&R?.g==2))loadCs();if(v==='2'||v==='5')ls.set('rychlik-trida',v);draw();scrollTo(0,0)};
+const route=()=>{const h=location.hash.slice(1);show(h==='druha'?'2':h==='pata'?'5':h==='rodice'?'rodice':'')};
+const go=h=>{if(location.hash.slice(1)===h)route();else location.hash=h};
+const key=k=>{if(k==='b')R.inp=R.inp.slice(0,-1);else if(k==='ok'){if(R.inp)answer(String(+R.inp));return}else if(R.inp.length<7)R.inp+=k;draw()};
+const code=()=>btoa(JSON.stringify({v:1,2:{st:P[2].st,w:P[2].w,km:P[2].km},5:{st:P[5].st,w:P[5].w,km:P[5].km}}));
+const load=s=>{const d=JSON.parse(atob(s.trim()));if(d.v!==1)throw 0;for(const g of[2,5]){const st={};for(const k in T[g])if(/^[01]{1,40}$/.test(d[g].st[k]))st[k]=d[g].st[k];P[g]={...P[g],st,w:d[g].w.filter(t=>Object.hasOwn(T[g],t)).slice(-400),km:Math.max(0,Math.floor(+d[g].km||0))}}save()};
+app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const v=b.dataset.v,a=b.dataset.a;
+ if(a==='go'){msg='';go(v)}else if(a==='start')start(view==='ride'?R.g:+view,v);else if(a==='resume'){if(R.ans!==null)next();show('ride')}
+ else if(a==='quit'){const h=G[R.g].h;if(R.end){R=null;save()}go(h)}
+ else if(a==='opt')answer(R.qs[R.i].o[+v]);else if(a==='key')key(v);else if(a==='next')next();else if(a==='say')say(R.qs[R.i]);else if(a==='en')sayEn(R.qs[R.i].say);else if(a==='txt'){shown=R.i;draw()}
+ else if(a==='copy'){const c=code();document.getElementById('kod').value=c;try{await navigator.clipboard.writeText(c);document.getElementById('msg').textContent='Zkopírováno.'}catch{document.getElementById('kod').select();document.getElementById('msg').textContent='Kód je v poli, zkopírujte ho ručně.'}}
+ else if(a==='load'){try{load(document.getElementById('kod').value);msg='Postup je obnovený.'}catch{msg='Kód se nepodařilo přečíst. Zkontrolujte, že je celý.'}draw()}});
+addEventListener('keydown',e=>{if(view!=='ride'||!R||R.end)return;const q=R.qs[R.i];if(R.ans!==null){if(e.key==='Enter'){e.preventDefault();next()}return}if(q.o)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('b');else if(e.key==='Enter'){e.preventDefault();key('ok')}});
+addEventListener('hashchange',route);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,R}));
+const boot=d=>{const c=ls.get('rychlik-trida');if(!location.hash&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&(c==='2'||c==='5'))history.replaceState(null,'','#'+G[c].h);route();if(d&&d.view==='ride'&&d.R){R=d.R;if(R.ans!==null)next();show('ride')}};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+// Verze na ploše telefonu: uloží se celá, takže jede i bez internetu.
+if('serviceWorker'in navigator&&(location.hostname.endsWith('.github.io')||location.search==='?sw')){const had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(()=>{offline=true;if(view==='')draw()});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&view!=='ride')location.reload()});navigator.storage?.persist?.().catch(()=>{})}
+}
+</script></body></html>
