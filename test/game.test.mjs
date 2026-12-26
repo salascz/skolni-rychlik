@@ -13,7 +13,7 @@ const each = (rounds, fn) => {
 const plain = (s) => s.replace(/\u00a0/g, "").replace(/−/g, "-").replace(/·/g, "*").replace(/:/g, "/");
 
 test("every topic gives ten valid questions", () => {
-  each(60, (grade, topic, qs) => {
+  each(150, (grade, topic, qs) => {
     assert.equal(qs.length, 10, topic);
     for (const q of qs) {
       const info = `${topic}: ${JSON.stringify(q)}`;
@@ -29,11 +29,19 @@ test("every topic gives ten valid questions", () => {
   });
 });
 
+test("topics have enough different questions", () => {
+  for (const grade in T) for (const topic in T[grade]) {
+    const seen = new Set();
+    for (let i = 0; i < 15; i++) for (const q of T[grade][topic][2](200, 2)) seen.add([q.tx, q.q, q.a, q.say, q.pic].join("|"));
+    assert.ok(seen.size >= (topic === "nasob" ? 36 : 40), `${topic}: ${seen.size}`);
+  }
+});
+
 test("every spoken English word and every Czech word problem has a recording", () => {
   const en = JSON.parse(read("hlas-en.json"));
   const cs = JSON.parse(read("hlas-cs.json"));
   const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
-  each(60, (grade, topic, qs) => {
+  each(150, (grade, topic, qs) => {
     for (const q of qs) {
       if (q.say) assert.ok(en[slug(q.say)], q.say);
       if (topic === "slovni2") assert.ok(cs[q.q], q.q);

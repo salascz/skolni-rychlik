@@ -2,7 +2,7 @@
 // The game is served from the cache first. A new release downloads in the background and
 // shows up when it is ready. VERSION is written by `just stamp`; do not edit it by hand.
 
-const VERSION = "0f97772648";
+const VERSION = "2731b0e0e7";
 const CACHE = `rychlik-${VERSION}`;
 const SHELL = [
   "./",

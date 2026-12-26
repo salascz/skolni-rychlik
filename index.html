@@ -83,10 +83,10 @@ const near=(a,d)=>{const s=new Set;for(const k of mix([-3,-2,-1,1,2,3]))if(a+k*d
 const gap=(s,e,o,sm)=>{const a=s.match(/\[(.+?)\]/)[1];return{q:s.replace(/\[.+?\]/,'_'),a,o:o||(a==='í'||a==='ý'?['í','ý']:['i','y']),e:`Správně je ${s.replace(/[\[\]]/g,'')}. ${e}`,big:sm?0:1}};
 const L=t=>t.trim().split('\n').map(r=>r.split('|').map(s=>s.trim()));
 
-const IY2='ch[y]ba r[y]ba k[y]tka r[ý]ma k[y]selý h[ý]bat ch[y]trý d[ý]m d[ý]chat t[y]gr t[ý]den mot[ý]l n[y]ní korun[y] hrad[y] jahod[y] noh[y] ruk[y] d[í]tě hod[i]ny d[i]vadlo t[i]cho n[i]tě ž[i]vot ž[í]žala š[i]ška š[í]pek č[í]slo č[i]stý ř[í]zek ř[í]jen c[i]bule c[i]hla j[í]dlo j[i]tro koč[i]čka uč[i]tel poč[í]tač'.split(' ');
+const IY2='ch[y]ba r[y]ba k[y]tka r[ý]ma k[y]selý h[ý]bat ch[y]trý d[ý]m d[ý]chat t[y]gr t[ý]den mot[ý]l n[y]ní korun[y] hrad[y] k[y]tara r[y]tíř jahod[y] noh[y] ruk[y] ž[i]dle koš[i]le d[í]tě hod[i]ny d[i]vadlo t[i]cho n[i]tě ž[i]vot ž[í]žala š[i]ška š[í]pek č[í]slo č[i]stý ř[í]zek ř[í]jen c[i]bule c[i]hla j[í]dlo j[i]tro koč[i]čka uč[i]tel poč[í]tač'.split(' ');
 const iyE=s=>{const i=s.indexOf('['),two=s.slice(i-2,i),c=two==='ch'?'ch':s[i-1],soft=/[ií]/.test(s[i+1]);
  return /[dtn]/.test(c)?(soft?`Slyšíme měkké ${{d:'ď',t:'ť',n:'ň'}[c]}, proto píšeme měkké i.`:`Slyšíme tvrdé ${c}, proto píšeme tvrdé y.`):soft?`Po měkké souhlásce ${c} píšeme měkké i.`:`Po tvrdé souhlásce ${c} píšeme tvrdé y.`};
-const UU='[ú]nor [ú]l [ú]kol [ú]terý [ú]směv [ú]dolí [ú]klid [ú]raz [ú]sta [ú]zký d[ů]m k[ů]ň st[ů]l p[ů]l s[ů]l v[ů]z dom[ů] m[ů]j r[ů]že m[ů]ra h[ů]l p[ů]lnoc k[ů]že k[ů]ra sch[ů]ze kr[ů]ta'.split(' ');
+const UU='[ú]nor [ú]l [ú]kol [ú]terý [ú]směv [ú]dolí [ú]klid [ú]raz [ú]sta [ú]zký [ú]plněk [ú]roda [ú]spěch [ú]tok [ú]kryt [ú]tes [ú]řad l[ů]žko v[ů]ně p[ů]da pr[ů]vod r[ů]zný p[ů]jčit tr[ů]n d[ů]m k[ů]ň st[ů]l p[ů]l s[ů]l v[ů]z dom[ů] m[ů]j r[ů]že m[ů]ra h[ů]l p[ů]lnoc k[ů]že k[ů]ra sch[ů]ze kr[ů]ta'.split(' ');
 const PAR=L(`hra[d]|t|hrady
 zu[b]|p|zuby
 holu[b]|p|holubi
@@ -114,8 +114,20 @@ bře[h]|ch|břehy
 kru[h]|ch|kruhy
 hra[ch]|h|hrachu
 stra[ch]|h|strachy
-vla[k]|g|vlaky`);
-const SL='strom dům pes most má-ma koč-ka ško-la ko-lo au-to med-věd tram-vaj ja-ho-da mo-tor-ka po-hád-ka slu-níč-ko ve-ver-ka po-čí-tač au-to-bus te-le-vi-ze čo-ko-lá-da ko-lo-běž-ka ru-ka-vi-ce lo-ko-mo-ti-va'.split(' ');
+vla[k]|g|vlaky
+du[b]|p|duby
+hři[b]|p|hřiby
+náro[d]|t|národy
+ho[d]|t|hody
+hrá[z]|s|hráze
+ča[s]|z|časy
+svě[t]|d|světy
+kvě[t]|d|květy
+prá[h]|ch|prahy
+gará[ž]|š|garáže
+ry[s]|z|rysi
+chla[p]|b|chlapi`);
+const SL='strom dům pes most má-ma koč-ka ško-la ko-lo au-to med-věd tram-vaj ja-ho-da mo-tor-ka po-hád-ka slu-níč-ko ve-ver-ka po-čí-tač au-to-bus te-le-vi-ze čo-ko-lá-da ko-lo-běž-ka ru-ka-vi-ce kos les stůl no-ha ryb-ník ko-šík ží-ra-fa ma-li-na kni-hov-na za-hra-da pra-vít-ko pa-pou-šek kro-ko-dýl ku-ku-ři-ce li-mo-ná-da ne-moc-ni-ce ča-ro-děj-ni-ce lo-ko-mo-ti-va'.split(' ');
 
 const VY=L(`V pokoji máme nový náb[y]tek.|Nábytek je vyjmenované slovo.
 Na louce se pásl b[ý]k.|Býk je vyjmenované slovo.
@@ -176,7 +188,27 @@ Hvězdy jasně zářil[y].|Hvězdy jsou rod ženský.
 Mraky zakryl[y] slunce.|Mraky jsou rod mužský neživotný.
 Okna zůstal[a] otevřená.|Okna jsou rod střední.
 Sněhuláci na slunci roztál[i].|Sněhuláci jsou rod mužský životný.
-Knihy ležel[y] na polici.|Knihy jsou rod ženský.`);
+Knihy ležel[y] na polici.|Knihy jsou rod ženský.
+Lvi v kleci řval[i].|Lvi jsou rod mužský životný.
+Ženy zpíval[y] ve sboru.|Ženy jsou rod ženský.
+Štěňata kňučel[a] u dveří.|Štěňata jsou rod střední.
+Hrady stál[y] na kopci.|Hrady jsou rod mužský neživotný.
+Vojáci pochodoval[i] městem.|Vojáci jsou rod mužský životný.
+Ryby plaval[y] v rybníku.|Ryby jsou rod ženský.
+Kola se rozjel[a] z kopce.|Kola jsou rod střední.
+Sourozenci si pomáhal[i].|Sourozenci jsou rod mužský životný.
+Listy padal[y] ze stromů.|Listy jsou rod mužský neživotný.
+Princezny tančil[y] na plese.|Princezny jsou rod ženský.
+Města se rozrůstal[a].|Města jsou rod střední.
+Maminka a tatínek vařil[i] oběd.|Tatínek je rod mužský životný, má přednost.
+Kluk a pes běžel[i] k řece.|Kluk i pes jsou rod mužský životný.
+Lípy a duby šuměl[y] ve větru.|Rod ženský a mužský neživotný, bez životného: píšeme y.
+Včely sbíral[y] pyl.|Včely jsou rod ženský.
+Čápi odletěl[i] do Afriky.|Čápi jsou rod mužský životný.
+Autobusy zastavil[y] na náměstí.|Autobusy jsou rod mužský neživotný.
+Prasata ryl[a] v blátě.|Prasata jsou rod střední.
+Hosté přišl[i] včas.|Hosté jsou rod mužský životný.
+Dny se zkrátil[y].|Dny jsou rod mužský neživotný.`);
 const KO=L(`vysok[ý] strom|Tvrdé přídavné jméno, vzor mladý.
 letn[í] tábor|Měkké přídavné jméno, vzor jarní.
 ciz[í] země|Měkké přídavné jméno, vzor jarní.
@@ -198,7 +230,27 @@ na pol[i]|Vzor moře: na moři.
 k moř[i]|Vzor moře, 3. pád.
 bez kost[i]|Vzor kost, 2. pád.
 mluvil s muž[i]|Vzor muž, 7. pád množného čísla.
-pod lavic[í]|Vzor růže, 7. pád: pod růží.`);
+pod lavic[í]|Vzor růže, 7. pád: pod růží.
+jarn[í] květiny|Měkké přídavné jméno, vzor jarní.
+hlavn[í] město|Měkké přídavné jméno, vzor jarní.
+ryb[í] polévka|Měkké přídavné jméno, vzor jarní.
+zvědav[ý] kluk|Jednotné číslo, vzor mladý: mladý kluk.
+zvědav[í] kluci|1. pád množného čísla životný: mladí kluci.
+velk[ý] dům|Tvrdé přídavné jméno, vzor mladý.
+star[í] přátelé|1. pád množného čísla životný: mladí přátelé.
+do škol[y]|Vzor žena: do ženy.
+bez vod[y]|Vzor žena: bez ženy.
+pod strom[y]|Vzor hrad: pod hrady.
+vysoké strom[y]|Vzor hrad, 1. pád množného čísla.
+k sousedov[i]|Vzor pán, 3. pád: k pánovi.
+v srdc[i]|Vzor moře, 6. pád: v moři.
+o radost[i]|Vzor kost, 6. pád: o kosti.
+s učitel[i]|Vzor muž, 7. pád množného čísla: s muži.
+s rodič[i]|Vzor muž, 7. pád množného čísla: s muži.
+za ulic[í]|Vzor růže, 7. pád: za růží.
+had[i] syčí|1. pád, vzor pán: páni.
+vidím čtyři had[y]|4. pád, vzor pán: vidím pány.
+mezi měst[y]|Vzor město, 7. pád množného čísla.`);
 const D={pod:['podstatné jméno','Je to název osoby, zvířete, věci, vlastnosti nebo děje.'],pri:['přídavné jméno','Ptáme se na něj: jaký, který, čí.'],zaj:['zájmeno','Zastupuje jméno, ukazuje na něj nebo přivlastňuje.'],cis:['číslovka','Vyjadřuje počet nebo pořadí.'],slo:['sloveso','Vyjadřuje děj nebo stav.'],prs:['příslovce','Ptáme se: kde, kdy, jak. Tvar slova se neskloňuje.'],pre:['předložka','Stojí před jménem a pojí se s pádem.'],spo:['spojka','Spojuje slova nebo věty.'],cit:['citoslovce','Napodobuje zvuk nebo vyjadřuje pocit.']};
 const DR=L(`*Rychle* běžel domů.|prs
 Má moc *rychlý* běh.|pri
@@ -223,7 +275,25 @@ Zůstaneme *doma*.|prs
 Nikdo *ho* neviděl.|zaj
 Jdu *k* babičce.|pre
 Závodu se účastnilo *sto* lidí.|cis
-Na *běh* si beru staré boty.|pod`);
+Na *běh* si beru staré boty.|pod
+*Pod* stolem spí kočka.|pre
+*Krásný* obraz visí na zdi.|pri
+Vlak *odjíždí* v poledne.|slo
+*Čtvrtý* den pršelo.|cis
+*Někdo* zvonil u dveří.|zaj
+*Mňau*, ozvalo se ze tmy.|cit
+Auto zastavilo *prudce*.|prs
+*Odvaha* se mu vyplatila.|pod
+Půjdeme ven, *nebo* zůstaneme doma?|spo
+Bydlíme *u* lesa.|pre
+*Tvůj* batoh je těžký.|zaj
+*Pět* kluků hrálo fotbal.|cis
+Kočka *spala* na peci.|slo
+Vezmi si *teplou* bundu.|pri
+*Včera* jsme byli v zoo.|prs
+Věděl, *že* se zpozdí.|spo
+*Au*, to bolí!|cit
+Slyšel jsem tiché *volání*.|pod`);
 // otázka | správně | špatně;špatně;špatně | vysvětlení
 const SV=L(`Které slovo má opačný význam než „odvážný“?|zbabělý|statečný;silný;veselý|Odvážný a zbabělý jsou slova protikladná.
 Které slovo znamená skoro totéž co „pospíchat“?|spěchat|váhat;čekat;loudat se|Pospíchat a spěchat jsou slova souznačná.
@@ -240,7 +310,32 @@ Které slovo je spisovné?|okno|vokno;voko;vobraz|Ostatní slova mají navíc ne
 Které slovo je citově zabarvené záporně?|psisko|pes;štěně;pejsek|Psisko vyjadřuje nelibost, pejsek naopak něhu.
 Které slovo má opačný význam než „příchod“?|odchod|východ;vchod;průchod|Přijít a odejít jsou protiklady.
 Která dvojice slov má opačný význam?|hojnost – nedostatek|chytrý – bystrý;dům – stavení;běžet – utíkat|Ostatní dvojice jsou souznačné.
-Které slovo do řady nepatří?|vrabec|kapr;štika;pstruh|Vrabec je pták, ostatní jsou ryby.`);
+Které slovo do řady nepatří?|vrabec|kapr;štika;pstruh|Vrabec je pták, ostatní jsou ryby.
+Které slovo má opačný význam než „štědrý“?|lakomý|bohatý;hodný;chudý|Štědrý rád dává, lakomý nerad dává.
+Které slovo má opačný význam než „hluboký“?|mělký|široký;dlouhý;vysoký|Hluboký a mělký jsou slova protikladná.
+Které slovo má opačný význam než „začátek“?|konec|střed;úvod;start|Začátek a konec jsou protiklady.
+Které slovo znamená skoro totéž co „dívka“?|holka|babička;teta;paní|Dívka a holka jsou slova souznačná.
+Které slovo znamená skoro totéž co „obtížný“?|náročný|snadný;dlouhý;nudný|Obtížný a náročný jsou slova souznačná.
+Které slovo znamená skoro totéž co „radostný“?|veselý|smutný;hlučný;rychlý|Radostný a veselý jsou slova souznačná.
+Které slovo je nadřazené slovům housle, kytara, buben?|hudební nástroj|hudebník;koncert;struna|Housle, kytara i buben jsou druhy hudebních nástrojů.
+Které slovo je nadřazené slovům pondělí, úterý, sobota?|den|týden;měsíc;kalendář|Pondělí je jeden z dnů. Týden se ze dnů skládá.
+Které slovo je podřazené slovu „nábytek“?|skříň|pokoj;dům;okno|Skříň je druh nábytku.
+Které slovo není příbuzné se slovem „hora“?|hořet|horský;pohoří;horal|Hořet souvisí s ohněm.
+Které slovo není příbuzné se slovem „ryba“?|rybíz|rybář;rybník;rybí|Rybíz je ovoce, jen podobně zní.
+Které slovo není příbuzné se slovem „zub“?|zubr|zubař;zubní;bezzubý|Zubr je zvíře, jen podobně zní.
+Které slovo má více významů?|zámek|sešit;čtvrtek;tygr|Zámek je ve dveřích i na kopci.
+Které slovo má více významů?|list|mléko;pátek;ježek|List je na stromě i v knize.
+Dokonči přísloví: Kdo se směje naposled,|ten se směje nejlépe.|ten přišel pozdě.;ten nerozuměl vtipu.;ten se nudí.|Teprve konec ukáže, kdo opravdu uspěl.
+Dokonči přísloví: Ranní ptáče|dál doskáče.|rádo spí.;hlasitě zpívá.;brzy uletí.|Kdo začne brzy, víc toho stihne.
+Dokonči přísloví: Jak se do lesa volá,|tak se z lesa ozývá.|tak tě nikdo neslyší.;tak přijde vlk.;tak se vrátíš domů.|Lidé se k tobě chovají tak, jak se chováš ty k nim.
+Co znamená: „Lež má krátké nohy“?|Lež se brzy prozradí.|Malí lidé lžou.;Lhář neumí běhat.;Lhát se vyplácí.|S krátkýma nohama lež daleko nedojde.
+Co znamená: „Dvakrát měř, jednou řež“?|Než něco uděláš, dobře si to rozmysli.|Všechno musíš udělat dvakrát.;Nepoužívej nůž.;Měřit je zbytečné.|Uříznuté už nejde vrátit.
+Co znamená rčení „mít hlavu v oblacích“?|být zasněný|být velmi vysoký;letět letadlem;mít bolesti hlavy|Říká se to o někom, kdo myslí na něco jiného.
+Co znamená rčení „hodit něco za hlavu“?|přestat se tím trápit|vyhodit věc do koše;hodit míč dozadu;něco ztratit|Co je za hlavou, na to už nemyslíme.
+Co znamená rčení „mít máslo na hlavě“?|nemít čisté svědomí|mít mastné vlasy;být hladový;být chytrý|Říká se to o někom, kdo sám něco provedl.
+Které slovo je zdrobnělina?|stromeček|stromořadí;strom;stromový|Stromeček je malý strom.
+Které slovo je spisovné?|hezký|dobrej;velkej;malej|Koncovka -ej je nespisovná: dobrý, velký, malý.
+Které slovo do řady nepatří?|dub|smrk;borovice;jedle|Dub je listnatý strom, ostatní jsou jehličnaté.`);
 const SK=L(`Která věta je souvětí?|Když přišel domů, snědl oběd.|Po příchodu domů snědl oběd.;Honza a Eva snědli oběd.;Snědl oběd rychle a s chutí.|Souvětí má dvě slovesa v určitém tvaru: přišel, snědl.
 Kolik vět má souvětí: „Vím, že přijdeš, protože jsi to slíbil.“?|3|1;2;4|Přísudky jsou tři: vím, přijdeš, jsi slíbil.
 Kolik vět je v: „Ráno vstanu, nasnídám se a vyrazím.“?|3|1;2;4|Přísudky jsou tři: vstanu, nasnídám se, vyrazím.
@@ -256,7 +351,34 @@ Která přímá řeč je zapsaná správně?|Eva řekla: „Přijdu brzy.“|Eva
 Jaký druh věty je „Kéž by už byly prázdniny!“?|přací|tázací;rozkazovací;oznamovací|Věta vyjadřuje přání.
 Ve kterém tvaru je sloveso „pojedeme“?|1. osoba, číslo množné|1. osoba, číslo jednotné;2. osoba, číslo množné;3. osoba, číslo množné|My pojedeme.
 Ve kterém pádě je slovo „kamarádovi“ ve větě „Napsal kamarádovi.“?|3. pád|1. pád;4. pád;6. pád|Komu, čemu napsal? Kamarádovi.
-Podle kterého vzoru se skloňuje slovo „postel“?|píseň|kost;růže;žena|Bez postele jako bez písně, postele jako písně.`);
+Podle kterého vzoru se skloňuje slovo „postel“?|píseň|kost;růže;žena|Bez postele jako bez písně, postele jako písně.
+Která věta je souvětí?|Pršelo, a proto jsme zůstali doma.|Kvůli dešti jsme zůstali doma.;V dešti jsme šli domů.;Celý den vytrvale pršelo.|Přísudky jsou dva: pršelo, jsme zůstali.
+Která věta je věta jednoduchá?|Po večeři si čteme pohádky.|Když se navečeříme, čteme si.;Čteme si a potom spíme.;Čteme si, protože nás to baví.|Má jen jeden přísudek: čteme si.
+Kolik vět má souvětí: „Když zazvonil budík, Pavel ještě spal.“?|2|1;3;4|Přísudky jsou dva: zazvonil, spal.
+Kolik vět má souvětí: „Řekl, že přijde, až dopíše úkol.“?|3|1;2;4|Přísudky jsou tři: řekl, přijde, dopíše.
+Kolik vět je v: „Babička upekla koláč s jablky a skořicí.“?|1|2;3;4|Přísudek je jen jeden: upekla.
+Co je podmětem věty „Na zahradě kvetou růže.“?|růže|zahradě;kvetou;na|Kdo, co kvete? Růže.
+Co je podmětem věty „Ráno nás probudil silný vítr.“?|vítr|ráno;nás;silný|Kdo, co nás probudil? Vítr.
+Co je přísudkem věty „Moje sestra hraje na klavír.“?|hraje|sestra;klavír;moje|Co dělá sestra? Hraje.
+Co je přísudkem věty „Starý děda vyprávěl příběhy.“?|vyprávěl|děda;starý;příběhy|Co dělal děda? Vyprávěl.
+Ve které větě je podmět nevyjádřený?|Zítra pojedeme na hory.|Zítra pojede Eva na hory.;Na horách napadl sníh.;Hory jsou krásné.|Podmět „my“ poznáme jen ze slovesa.
+Jaký nevyjádřený podmět má věta „Přišla jsi pozdě.“?|ty|já;ona;vy|Přišla jsi: 2. osoba čísla jednotného, ty.
+Ve které větě je několikanásobný podmět?|Psi a kočky běhají po dvoře.|Psi běhají a štěkají.;Psi hlídají dvůr a dům.;Psi běhají po dvoře.|Kdo běhá? Psi a kočky.
+Co je základní skladební dvojice ve větě „Naše babička peče koláče.“?|babička peče|naše babička;peče koláče;naše koláče|Dvojici tvoří podmět a přísudek.
+Která věta má správně čárku?|Myslím, že máš pravdu.|Myslím že, máš pravdu.;Zítra, jedeme na výlet.;Petr, a Jana zpívají.|Čárku píšeme před spojkou že.
+Která věta má správně čárku?|Když prší, nosíme deštník.|Když, prší nosíme deštník.;Nosíme, deštník a boty.;V dešti, nosíme deštník.|Čárka odděluje věty v souvětí.
+Která věta má správně čárku?|Petře, pojď sem.|Petře pojď, sem.;Petře pojď sem.;Petře, pojď, sem.|Oslovení oddělujeme čárkou.
+Která spojka se hodí: „Chtěl jít ven, ___ pršelo.“?|ale|aby;že;nebo|Druhá věta říká opak toho, co by čekal.
+Která spojka se hodí: „Pospíchal, ___ stihl vlak.“?|aby|že;nebo;ani|Druhá věta říká účel.
+Která přímá řeč je zapsaná správně?|„Kde jsi byl?“ zeptala se máma.|Kde jsi byl? „zeptala se máma.“;„Kde jsi byl? zeptala se máma.“;„Kde jsi byl“? zeptala se máma.|Otazník patří k otázce, tedy dovnitř uvozovek.
+Jaký druh věty je „Zavři prosím dveře.“?|rozkazovací|tázací;přací;oznamovací|Věta někoho o něco žádá.
+Jaký druh věty je „Kdy začíná ten film?“?|tázací|rozkazovací;přací;oznamovací|Věta se ptá.
+Ve kterém čase je sloveso „budeme psát“?|budoucí|přítomný;minulý|Děj teprve nastane.
+Ve kterém tvaru je sloveso „zpíváš“?|2. osoba, číslo jednotné|1. osoba, číslo jednotné;3. osoba, číslo jednotné;2. osoba, číslo množné|Ty zpíváš.
+Ve kterém pádě je slovo „výletu“ ve větě „Mluvili o výletu.“?|6. pád|2. pád;3. pád;4. pád|O kom, o čem mluvili? O výletu.
+Ve kterém pádě je slovo „čepice“ ve větě „Přišel bez čepice.“?|2. pád|1. pád;4. pád;7. pád|Bez koho, čeho? Bez čepice.
+Podle kterého vzoru se skloňuje slovo „jablko“?|město|moře;kuře;stavení|Bez jablka jako bez města.
+Podle kterého vzoru se skloňuje slovo „hřiště“?|moře|město;kuře;stavení|Bez hřiště jako bez moře, k hřišti jako k moři.`);
 const TX=[["Ježek se na zimu připravuje už od konce léta. Hodně žere, aby si vytvořil zásobu tuku. V listopadu si pod hromadou listí postaví hnízdo a usne. Během spánku mu srdce bije mnohem pomaleji. Probudí ho až jarní teplo. Kdo na podzim spálí hromadu listí, aniž by ji prohlédl, může ježkovi ublížit.",
 ["Proč ježek na konci léta hodně žere?","Aby měl zásobu tuku na zimu.","Aby rychleji běhal.;Aby postavil hnízdo.;Aby nemusel spát.","Stojí to ve druhé větě."],
 ["Co by měl podle textu udělat člověk, než spálí listí?","Prohlédnout hromadu.","Počkat na zimu.;Nakrmit ježka.;Polít listí vodou.","Vyplývá to z poslední věty."],
@@ -272,7 +394,47 @@ const TX=[["Ježek se na zimu připravuje už od konce léta. Hodně žere, aby 
 ["Papír se dá recyklovat jen několikrát, protože se jeho vlákna pokaždé zkrátí. Sklo se naopak dá tavit stále dokola. Do modrého kontejneru patří noviny, sešity i krabice. Mastná krabice od pizzy tam ale nepatří, protože tuk recyklaci kazí. Myslím si, že třídit by mělo bavit každého.",
 ["Proč se papír nedá recyklovat stále dokola?","Zkracují se jeho vlákna.","Vybledne.;Je příliš těžký.;Roztaví se.","Říká to první věta."],
 ["Která věta vyjadřuje názor, ne fakt?","Třídit by mělo bavit každého.","Sklo se dá tavit stále dokola.;Vlákna papíru se zkracují.;Sešity patří do modrého kontejneru.","Názor poznáme podle slov „myslím si“."],
-["Co podle textu do modrého kontejneru nepatří?","mastná krabice","sešit;noviny;čistá krabice","Tuk recyklaci kazí."]]];
+["Co podle textu do modrého kontejneru nepatří?","mastná krabice","sešit;noviny;čistá krabice","Tuk recyklaci kazí."]],
+["Vlaštovky u nás tráví jen část roku. Přilétají v dubnu a na podzim se vracejí do Afriky. Hnízdo lepí z hlíny a slin, často uvnitř chlévů a stodol. Živí se hmyzem, který loví v letu. Když zavřeme všechna okna starého chléva, vlaštovky se ke hnízdu nedostanou.",
+["Kde vlaštovky tráví zimu?", "v Africe", "ve stodole;v chlévě;u rybníka", "Říká to druhá věta."],
+["Z čeho vlaštovky staví hnízdo?", "z hlíny a slin", "z větviček a listí;z trávy a peří;ze slámy", "Říká to třetí věta."],
+["Co může podle textu vlaštovkám uškodit?", "zavřená okna chléva", "hmyz ve stodole;teplé jaro;mokrá hlína", "Ke hnízdu by se nedostaly."]],
+["Půjčovna kol je otevřená od května do září, každý den od 9 do 18 hodin. Půjčení kola na hodinu stojí 60 Kč, na celý den 240 Kč. Přilba je v ceně. Děti do 12 let smějí jezdit jen s dospělým. Kolo je nutné vrátit nejpozději čtvrt hodiny před zavírací dobou.",
+["Do kdy je nutné kolo vrátit?", "do 17.45", "do 18.00;do 18.15;do 17.30", "Čtvrt hodiny před osmnáctou je 17.45."],
+["Pan Novák chce kolo na 5 hodin. Co je pro něj nejlevnější?", "půjčit si kolo na celý den", "platit po hodinách;půjčit si jen přilbu;obojí stojí stejně", "5 hodin stojí 5 · 60 = 300 Kč, celý den jen 240 Kč."],
+["Co je podle textu pravda?", "Za přilbu se neplatí navíc.", "V říjnu je otevřeno.;Desetiletý chlapec smí jet sám.;V neděli je zavřeno.", "Přilba je v ceně."]],
+["Ondra zvonil u dveří už potřetí, ale nikdo neotvíral. Klíče nechal ráno na stole vedle svačiny. Posadil se na schody a v břiše mu zakručelo. Vtom se otevřely dveře naproti. „Pojď k nám na polévku,“ řekla paní Malá. Když se máma vrátila z práce, Ondra už měl hotové i úkoly.",
+["Proč se Ondra nedostal domů?", "Zapomněl si klíče.", "Ztratil klíče ve škole.;Rozbil se zámek.;Máma ho neslyšela.", "Klíče nechal ráno na stole."],
+["Kdo je nejspíš paní Malá?", "sousedka", "učitelka;babička;prodavačka", "Bydlí ve dveřích naproti."],
+["Co víme o Ondrově svačině?", "Zůstala doma.", "Snědl ji ve škole.;Dal ji kamarádovi.;Snědl ji na schodech.", "Klíče zůstaly na stole vedle svačiny."]],
+["Velbloud nemá v hrbech vodu, ale tuk. Když nemá co žrát, tělo z něj čerpá energii a hrb ochabne. Vodu velbloud šetří jinak, například se málo potí. Když se k ní dostane, vypije i sto litrů během čtvrt hodiny. Před pískem ho chrání dlouhé řasy a nozdry, které umí zavřít.",
+["Co má velbloud v hrbech?", "tuk", "vodu;písek;kosti", "Říká to první věta."],
+["Proč hrb někdy ochabne?", "Tělo spotřebuje tuk.", "Velbloud se napije.;Velbloud se potí.;Dostane se do něj písek.", "Tělo z tuku čerpá energii."],
+["K čemu má velbloud dlouhé řasy?", "k ochraně před pískem", "k šetření vodou;k hledání potravy;k ochlazování těla", "Říká to poslední věta."]],
+["Stavba Karlova mostu začala v roce 1357 za vlády Karla IV. Dokončený byl až po jeho smrti. Dlouhá staletí to byl jediný most přes Vltavu v Praze. Sochy, které dnes obdivujeme, na něm původně nebyly, většina přibyla až kolem roku 1700. Dnes na most auta nesmějí.",
+["Co je podle textu pravda?", "Karel IV. se dokončení mostu nedožil.", "Sochy jsou na mostě od začátku.;Most začali stavět kolem roku 1700.;Po mostě dnes jezdí auta.", "Most byl dokončený až po jeho smrti."],
+["Kdy přibyla na mostě většina soch?", "kolem roku 1700", "v roce 1357;za vlády Karla IV.;v dnešní době", "Říká to čtvrtá věta."],
+["Který nadpis se k textu hodí nejlépe?", "Z historie Karlova mostu", "Život Karla IV.;Řeka Vltava;Jak se staví mosty", "Celý text je o tom, jak se most měnil v čase."]],
+["Na palačinky smíchej ve velké míse mléko, vejce a špetku soli. Potom postupně přidávej mouku, aby se neudělaly hrudky. Těsto nech půl hodiny odpočinout. Mezitím si připrav marmeládu. Pánev rozpal s kapkou oleje a nalij na ni tenkou vrstvu těsta. První palačinka se často nepovede, nic si z toho nedělej.",
+["Proč máš mouku přidávat postupně?", "aby nevznikly hrudky", "aby bylo těsto sladké;aby nebyla pánev horká;aby těsto odpočinulo", "Říká to druhá věta."],
+["Co máš dělat, když těsto odpočívá?", "připravit marmeládu", "rozpálit pánev;přidat mouku;rozbít vejce", "Mezitím znamená během té půl hodiny."],
+["Co z toho uděláš až jako poslední?", "naliješ těsto na pánev", "přidáš mouku;necháš těsto odpočinout;smícháš mléko a vejce", "Smažit se začne, až je těsto hotové."]],
+["Věk pokáceného stromu poznáme podle letokruhů. Každý rok stromu přibude jeden světlý a jeden tmavý proužek, dohromady tvoří jeden letokruh. V letech, kdy hodně prší, jsou letokruhy široké. V suchých letech jsou úzké. Vědci tak ze starého dřeva zjistí, jaké bylo kdysi počasí.",
+["Kolik proužků přibude stromu za tři roky?", "šest", "tři;devět;dva", "Každý rok přibudou dva proužky, 3 · 2 = 6."],
+["Co prozradí úzký letokruh?", "Ten rok bylo sucho.", "Strom byl mladý.;Ten rok hodně pršelo.;Strom byl nemocný.", "V suchých letech jsou letokruhy úzké."],
+["Který nadpis se k textu hodí nejlépe?", "Co prozradí letokruhy", "Jak sázet stromy;Počasí v zimě;Jak pokácet strom", "Celý text je o tom, co z letokruhů poznáme."]],
+["Klára svírala flétnu tak pevně, až jí zbělely prsty. Za oponou šuměl plný sál. „Hlavně nespěchej,“ zašeptal pan učitel. Zahrála první tón a ruce se jí přestaly chvět. Uprostřed skladby sice vynechala notu, ale hrála dál, jako by se nic nestalo. Potlesk neměl konce a táta si v první řadě utíral oči.",
+["Proč si táta nejspíš utíral oči?", "Byl dojatý.", "Spadlo mu něco do oka.;Byl zklamaný.;Chtělo se mu spát.", "Potlesk neměl konce, táta měl radost."],
+["Kdy se Klára uklidnila?", "když začala hrát", "když zazněl potlesk;když šuměl sál;když vynechala notu", "Po prvním tónu se jí ruce přestaly chvět."],
+["Co znamená, že hrála dál, „jako by se nic nestalo“?", "Nedala na sobě chybu znát.", "Chybu vůbec neudělala.;Začala hrát znovu.;Přestala hrát.", "Notu vynechala, ale nezastavila se."]],
+["Knihovna bude od 1. do 14. srpna zavřená kvůli malování. Knihy, které měly být v této době vrácené, můžete bez pokuty přinést do konce srpna. Vracet je můžete i do schránky u vchodu, ta bude v provozu celé léto. Rezervace knih přijímáme jen přes internet. Od 15. srpna se na vás těšíme v novém.",
+["Proč bude knihovna zavřená?", "Bude se malovat.", "Bude se stěhovat.;Knihovnice má dovolenou.;Chybí v ní knihy.", "Říká to první věta."],
+["Jak můžeš knihu vrátit 5. srpna?", "vhodit ji do schránky", "dát ji knihovnici u pultu;poslat ji přes internet;v srpnu to nejde", "Schránka je v provozu celé léto."],
+["Do kdy je možné knihy vrátit bez pokuty?", "do 31. srpna", "do 14. srpna;do 1. srpna;do 15. srpna", "Do konce srpna je do 31. srpna."]],
+["Měsíc obíhá kolem Země a jeden oběh mu trvá asi 27 dní. Sám nesvítí, jen odráží světlo Slunce. Lidé na něm poprvé stanuli v roce 1969. Protože tam není vzduch ani vítr, jejich stopy tam zůstaly dodnes. Pohled na úplněk je podle mě krásnější než západ slunce.",
+["Proč stopy lidí na Měsíci zůstaly dodnes?", "Není tam vítr.", "Je tam led.;Měsíc nesvítí.;Lidé měli těžké boty.", "Nic je neodvane."],
+["Která věta vyjadřuje názor, ne fakt?", "Úplněk je krásnější než západ slunce.", "Měsíc odráží světlo Slunce.;Na Měsíci není vzduch.;Lidé byli na Měsíci v roce 1969.", "Názor poznáme podle slov „podle mě“."],
+["Proč Měsíc na obloze vidíme svítit?", "Odráží sluneční světlo.", "Hoří na něm oheň.;Je žhavý jako Slunce.;Svítí na něj lampy.", "Sám nesvítí."]]];
 const fromList=(l,n)=>mix(l).slice(0,n);
 const mc=r=>C(r[0],r[1],r[2].split(';'),r[3]);
 const rep=(n,f)=>{const o=[],s=new Set;let g=0;while(o.length<n&&g++<300){const x=f();const k=x.q+JSON.stringify(x.f||'');if(!s.has(k)){s.add(k);o.push(x)}}return o};
@@ -360,7 +522,7 @@ const T={
  druhy:['Slovní druhy','c',n=>fromList(DR,n).map(r=>C(r[0],D[r[1]][0],mix(Object.keys(D).filter(k=>k!==r[1])).slice(0,3).map(k=>D[k][0]),D[r[1]][1]))],
  vyznam:['Význam slov a přísloví','c',n=>fromList(SV,n).map(mc)],
  sklad:['Stavba věty','c',n=>fromList(SK,n).map(mc)],
- cteni:['Čtení s porozuměním','c',n=>mix(TX).flatMap(t=>t.slice(1).map(r=>({...mc(r),tx:t[0]}))).slice(0,n)]}};
+ cteni:['Čtení s porozuměním','c',n=>mix(TX).flatMap(t=>mix(t.slice(1)).map(r=>({...mc(r),tx:t[0]}))).slice(0,n)]}};
 // ===== Angličtina =====
 const E2={
  zvire:['Zvířata a příroda',`dog|pes|🐶
@@ -376,7 +538,13 @@ elephant|slon|🐘
 monkey|opice|🐵
 lion|lev|🦁
 tree|strom|🌳
-flower|květina|🌸`],
+flower|květina|🌸
+sheep|ovce|🐑
+duck|kachna|🦆
+bear|medvěd|🐻
+snake|had|🐍
+mouse|myš|🐭
+tiger|tygr|🐯`],
  jidlo:['Jídlo',`apple|jablko|🍎
 banana|banán|🍌
 pear|hruška|🍐
@@ -388,7 +556,15 @@ cheese|sýr|🧀
 egg|vejce|🥚
 milk|mléko|🥛
 cake|dort|🎂
-ice cream|zmrzlina|🍦`],
+ice cream|zmrzlina|🍦
+orange|pomeranč|🍊
+lemon|citron|🍋
+grapes|hrozny|🍇
+water|voda|💧
+pizza|pizza|🍕
+potato|brambora|🥔
+sandwich|sendvič|🥪
+chocolate|čokoláda|🍫`],
  telo:['Tělo a oblečení',`eye|oko|👁️
 ear|ucho|👂
 nose|nos|👃
@@ -400,7 +576,15 @@ trousers|kalhoty|👖
 dress|šaty|👗
 socks|ponožky|🧦
 hat|klobouk|👒
-gloves|rukavice|🧤`],
+gloves|rukavice|🧤
+foot|chodidlo|🦶
+tooth|zub|🦷
+shoes|boty|👟
+boots|vysoké boty|👢
+cap|kšiltovka|🧢
+scarf|šála|🧣
+coat|kabát|🧥
+glasses|brýle|👓`],
  skola:['Škola a hraní',`book|kniha|📖
 pencil|tužka|✏️
 ruler|pravítko|📏
@@ -412,7 +596,15 @@ house|dům|🏠
 ball|míč|⚽
 car|auto|🚗
 bike|kolo|🚲
-teddy bear|medvídek|🧸`],
+teddy bear|medvídek|🧸
+computer|počítač|💻
+phone|telefon|📱
+bus|autobus|🚌
+train|vlak|🚂
+plane|letadlo|✈️
+boat|loď|⛵
+guitar|kytara|🎸
+kite|drak|🪁`],
  barvy:['Barvy, čísla, počasí',`red|červená|🟥
 blue|modrá|🟦
 green|zelená|🟩
@@ -427,6 +619,12 @@ ten|deset|10
 sun|slunce|☀️
 rain|déšť|🌧️
 snow|sníh|❄️
+orange|oranžová|🟧
+purple|fialová|🟪
+four|čtyři|4
+nine|devět|9
+star|hvězda|⭐
+moon|měsíc|🌙
 rainbow|duha|🌈`]};
 const pics=l=>n=>fromList(l,n).map(r=>{const o=mix(l.filter(x=>x!==r)).slice(0,3),e=`${r[0]} = ${r[1]}`;
  return pick([()=>C('Jak se to řekne anglicky?',r[0],o.map(x=>x[0]),e,{pic:r[2]}),()=>C('Který obrázek k slovu patří?',r[2],o.map(x=>x[2]),e,{say:r[0],ob:1}),()=>C('Který obrázek k slovu patří?',r[2],o.map(x=>x[2]),e,{say:r[0],ob:1})])()});
@@ -494,7 +692,32 @@ I _ wear glasses. I can't see without them.|must|mustn't;can't|Must znamená mus
 She _ to get up at six every day.|has|must;can|Have to = muset. Po she je has to.
 There _ a book on the table.|is|are;has|Jedna kniha: there is.
 There _ five chairs in the room.|are|is;have|Více židlí: there are.
-The dogs _ in the garden.|are|is;am|The dogs = they, proto are.`);
+The dogs _ in the garden.|are|is;am|The dogs = they, proto are.
+I _ from Prague.|am|is;are|Po I je vždy am.
+It _ cold today.|is|are;am|Po it je is.
+Tom and Eva _ my friends.|are|is;am|Tom and Eva = they, proto are.
+_ I late?|Am|Is;Are|Otázka s I začíná Am.
+You _ not alone.|are|is;am|Po you je are.
+Is your dog big? Yes, it _.|is|does;has|Krátká odpověď opakuje is.
+Are you hungry? No, I'm _.|not|no;don't|Zápor od I am je I'm not.
+I _ got a brother.|have|has;am|Po I je have got.
+My cat _ got green eyes.|has|have;is|My cat = it, proto has got.
+_ you got a pen?|Have|Has;Are|Otázka s you: Have you got.
+_ she got a sister?|Has|Have;Is|Otázka s she: Has she got.
+We _ got a garden. We live in a flat.|haven't|hasn't;aren't|Zápor po we: haven't got.
+Fish _ walk.|can't|can;aren't|Ryby neumějí chodit: can't.
+_ you swim? Yes, I can.|Can|Are;Have|Odpověď opakuje can, otázka začíná Can.
+My little brother _ read. He is only three.|can't|can;isn't|Jsou mu teprve tři, číst neumí: can't.
+I can _ a horse.|ride|rides;riding|Po can je základní tvar slovesa.
+You _ stop when the light is red.|must|can't;mustn't|Na červenou musíš zastavit: must.
+You _ be late. The train won't wait.|mustn't|must;can|Mustn't znamená nesmíš.
+We _ to wear a uniform at our school.|have|has;must|Have to = muset. Po we je have to.
+He _ to do his homework now.|has|have;must|Have to = muset. Po he je has to.
+There _ a lot of people in the park.|are|is;has|People je množné číslo: there are.
+There _ any milk in the fridge.|isn't|aren't;hasn't|Milk se nepočítá, bereme ho jako jednotné číslo: there isn't.
+_ there a shop near here?|Is|Are;Has|Jeden obchod: Is there.
+_ there any apples?|Are|Is;Have|Více jablek: Are there.
+My eyes _ blue.|are|is;have|My eyes = they, proto are.`);
 const EP=L(`She _ tennis every Friday.|plays|play;playing|Přítomný čas prostý: po he, she, it přidáme -s.
 We _ to school by bus every day.|go|goes;going|Po we je sloveso bez -s.
 _ you like pizza?|Do|Does;Are|Otázka s you začíná Do.
@@ -508,7 +731,33 @@ What are you _ now?|doing|do;does|Průběhový čas: are + -ing.
 They _ football at the moment.|are playing|plays;play|At the moment znamená právě teď.
 My dad _ TV every evening.|watches|watch;watching|Po ch přidáváme -es: watches.
 Tom usually _ up at seven.|gets|get;getting|Tom = he, proto gets.
-Listen! Somebody _.|is singing|sing;are singing|Somebody je jednotné číslo, děje se to teď.`);
+Listen! Somebody _.|is singing|sing;are singing|Somebody je jednotné číslo, děje se to teď.
+He _ to school every day.|walks|walk;walking|Po he přidáme -s: walks.
+I _ up at seven every day.|get|gets;getting|Po I je sloveso bez -s.
+My mum _ in a hospital.|works|work;working|My mum = she, proto works.
+They _ in a big house.|live|lives;living|Po they je sloveso bez -s.
+In summer the sun _ a lot.|shines|shine;shining|The sun = it, proto shines.
+She _ breakfast at eight every day.|has|have;having|Po she je has.
+He _ English every Monday.|studies|study;studying|Po souhlásce se y mění na -ies: studies.
+Dogs _ bones.|like|likes;liking|Dogs = they, proto bez -s.
+_ they live in Brno?|Do|Does;Are|Otázka s they začíná Do.
+_ he play the guitar?|Does|Do;Is|Otázka s he začíná Does.
+Where _ your grandma live?|does|do;is|Your grandma = she, proto does.
+What _ you do at weekends?|do|does;are|Otázka s you: do.
+We _ go to school on Sunday.|don't|doesn't;aren't|Zápor po we je don't.
+She _ like spiders.|doesn't|don't;isn't|Zápor po she je doesn't.
+Do you like milk? No, I _.|don't|doesn't;am not|Krátká odpověď opakuje do: No, I don't.
+Do they play chess? Yes, they _.|do|does;are|Krátká odpověď opakuje do.
+It _ now. Take an umbrella.|is raining|rains;rain|Děje se to právě teď: is + -ing.
+We _ dinner now.|are having|has;is having|Děje se to právě teď: we are + -ing.
+He _ his teeth right now.|is brushing|brush;brushes|Děje se to právě teď: is + -ing.
+The children _ in the pool now.|are swimming|swims;is swimming|The children = they: are + -ing.
+I _ to you. Please listen!|am talking|talks;is talking|Děje se to právě teď: I am + -ing.
+_ you watching TV now?|Are|Do;Is|Průběhový čas: otázka s you začíná Are.
+_ she sleeping?|Is|Does;Are|Průběhový čas: otázka s she začíná Is.
+They _ playing, they are reading.|aren't|don't;isn't|Zápor od they are je they aren't.
+The cat _ milk every morning.|drinks|drink;drinking|The cat = it, proto drinks.
+My friends often _ computer games.|play|plays;playing|My friends = they, proto bez -s.`);
 const EM=L(`I _ at home yesterday.|was|were;am|Minulý čas od am je was.
 They _ in London last year.|were|was;are|Minulý čas od are je were.
 _ you at school yesterday?|Were|Was;Are|Otázka v minulém čase s you: Were.
@@ -520,7 +769,35 @@ They _ to music an hour ago.|listened|listen;listens|Ago znamená před: minulý
 I _ help you tomorrow.|will|was;did|Budoucí čas tvoříme pomocí will.
 It will _ tomorrow.|rain|rains;rained|Po will je základní tvar slovesa.
 She _ be ten next year.|will|was;is|Next year znamená příští rok: will.
-The film _ very funny. I laughed a lot.|was|were;be|The film = it, minulý čas was.`);
+The film _ very funny. I laughed a lot.|was|were;be|The film = it, minulý čas was.
+It _ cold last night.|was|were;is|Last night je minulost, po it je was.
+We _ happy yesterday.|were|was;are|Minulý čas od are je were.
+_ he at home last night?|Was|Were;Is|Otázka v minulém čase s he: Was.
+The shops _ open yesterday. It was a holiday.|weren't|wasn't;aren't|The shops = they, zápor v minulosti je weren't.
+I _ ill last week, I was fine.|wasn't|weren't;isn't|Zápor od I was je I wasn't.
+She _ to Italy last summer.|went|goes;go|Minulý čas od go je went.
+I _ a good film yesterday.|saw|see;sees|Minulý čas od see je saw.
+He _ pizza for lunch yesterday.|ate|eats;eat|Minulý čas od eat je ate.
+They _ home late last night.|came|come;comes|Minulý čas od come je came.
+My dad _ a new car last month.|bought|buys;buy|Minulý čas od buy je bought.
+We _ a lot of photos last week.|took|take;takes|Minulý čas od take je took.
+I _ a letter to my grandma yesterday.|wrote|writes;write|Minulý čas od write je wrote.
+She _ the window five minutes ago.|opened|opens;open|Ago znamená před: open + -ed.
+He _ his room last Saturday.|cleaned|cleans;clean|Pravidelné sloveso v minulosti: -ed.
+The rain _ an hour ago.|stopped|stops;stop|Ago znamená před: stopped, p se zdvojí.
+We _ in Brno two years ago.|lived|live;lives|Pravidelné sloveso v minulosti: -ed.
+I _ my homework yesterday.|did|do;does|Minulý čas od do je did.
+_ you see the match yesterday?|Did|Do;Are|Otázka v minulém čase začíná Did.
+I _ go to school yesterday. I was ill.|didn't|don't;wasn't|Zápor v minulém čase: didn't + základní tvar.
+Did you _ the cake?|eat|ate;eats|Po did je základní tvar slovesa.
+Did she call you? Yes, she _.|did|does;was|Krátká odpověď opakuje did.
+We didn't _ TV last night.|watch|watched;watches|Po didn't je základní tvar slovesa.
+They _ come to the party tomorrow.|will|did;were|Tomorrow znamená zítra: will.
+I think it will _ tonight.|snow|snows;snowed|Po will je základní tvar slovesa.
+_ you help me tomorrow?|Will|Did;Were|Otázka o budoucnosti začíná Will.
+He _ be at school tomorrow. He is ill.|won't|didn't;wasn't|Won't je zápor od will.
+Will you come? Yes, I _.|will|am;do|Krátká odpověď opakuje will.
+Don't worry, I will _ you.|help|helped;helps|Po will je základní tvar slovesa.`);
 const EG=L(`I have got _ apple.|an|a;two|Apple začíná samohláskou, proto an.
 She is _ teacher.|a|an;the two|Teacher začíná souhláskou, proto a.
 Jaké je množné číslo slova „child“?|children|childs;childrens|Nepravidelné množné číslo.
@@ -535,7 +812,33 @@ We have a dog. _ dog is black.|Our|Us;We|Náš = our.
 Give the book to _, please.|me|I;my|Po předložce je me.
 _ shoes over there are new.|Those|That;This|Tamty (více věcí daleko) = those.
 _ is my bag here.|This|These;Those|Jedna věc blízko = this.
-Jak řekneš „Petrovo kolo“?|Peter's bike|Peters bike;bike Peter's|Přivlastnění tvoříme pomocí 's.`);
+Jak řekneš „Petrovo kolo“?|Peter's bike|Peters bike;bike Peter's|Přivlastnění tvoříme pomocí 's.
+She has got _ umbrella.|an|a;two|Umbrella začíná samohláskou, proto an.
+It is _ old house.|an|a;two|Rozhoduje nejbližší slovo: old začíná samohláskou, proto an.
+He is _ English teacher.|an|a;two|Rozhoduje nejbližší slovo: English začíná samohláskou, proto an.
+There is _ dog in the garden.|a|an;two|Dog začíná souhláskou, proto a.
+_ sun is shining.|The|A;An|Slunce je jen jedno, proto the.
+Jaké je množné číslo slova „tooth“?|teeth|tooths;teeths|Nepravidelné množné číslo.
+Jaké je množné číslo slova „woman“?|women|womans;womens|Nepravidelné množné číslo.
+Jaké je množné číslo slova „sheep“?|sheep|sheeps;sheepes|Sheep má obě čísla stejná.
+Jaké je množné číslo slova „city“?|cities|citys;cityes|Po souhlásce se y mění na -ies.
+Jaké je množné číslo slova „bus“?|buses|buss;busies|Po s přidáváme -es.
+Jaké je množné číslo slova „dish“?|dishes|dishs;dishies|Po sh přidáváme -es.
+Jaké je množné číslo slova „leaf“?|leaves|leafs;leafes|F se mění na -ves.
+Jaké je množné číslo slova „tomato“?|tomatoes|tomatos;tomaties|Tomato má v množném čísle -es.
+He is my brother. _ name is Adam.|His|Her;He|Jeho = his.
+They have got a car. _ car is red.|Their|They;Them|Jejich = their.
+I have a bike. _ bike is new.|My|Me;I|Můj, moje = my.
+Is this _ bag, Tom?|your|you;yours|Tvůj, tvoje před podstatným jménem = your.
+I can see Eva. Can you see _?|her|she;hers|Po slovese je her: vidíš ji.
+Where are the boys? I can't see _.|them|they;their|Po slovese je them: nevidím je.
+Our teacher likes _.|us|we;our|Po slovese je us: má nás rád.
+_ is raining.|It|He;She|O počasí mluvíme pomocí it.
+_ books here are new.|These|This;That|Více věcí blízko = these.
+_ boy over there is my friend.|That|These;Those|Tamten (jeden, daleko) = that.
+Jak řekneš „Evin pes“?|Eva's dog|Evas dog;dog Eva's|Přivlastnění tvoříme pomocí 's.
+Jak řekneš „větší“?|bigger|biger;more big|Krátké přídavné jméno: big, bigger, g se zdvojí.
+This is the _ mountain in the world.|highest|higher;high|Nejvyšší = the highest.`);
 const EO=L(`_ is your name?|What|Who;Where|Ptáme se: jaké je tvoje jméno, What.
 _ do you live? In Prague.|Where|When;Who|Odpověď je místo: Where.
 _ is your birthday? In May.|When|Where;Who|Odpověď je čas: When.
@@ -551,7 +854,31 @@ Která věta je správně?|She is often late.|She often is late.;Often late she 
 Která věta je správně?|I like my new school.|I my new school like.;Like I my new school.|Pořádek slov: kdo, sloveso, co.
 Která věta je správně?|Where do you live?|Where you live?;Where live you?|Otázka potřebuje pomocné sloveso do.
 Kočka je pod stolem: The cat is _ the table.|under|on;next to|Pod = under.
-Banka je vedle školy: The bank is _ the school.|next to|under;into|Vedle = next to.`);
+Banka je vedle školy: The bank is _ the school.|next to|under;into|Vedle = next to.
+_ colour is your car?|What|Who;When|Jakou barvu: What colour.
+_ is my phone? It is on the table.|Where|When;Who|Odpověď je místo: Where.
+_ do you get up? At six.|When|Where;Who|Odpověď je čas: When.
+_ are you late? Because I missed the bus.|Why|Who;What|Odpověď začíná because: Why.
+_ is your favourite teacher? Mrs Green.|Who|Where;When|Ptáme se na osobu: Who.
+_ book is this? It is Eva's.|Whose|Who;Where|Čí = whose.
+How _ is this T-shirt? It is ten pounds.|much|many;old|Na cenu se ptáme How much.
+How _ brothers have you got?|many|much;old|Bratři se dají počítat: many.
+How _ is your dad? He is forty.|old|many;much|Na věk se ptáme How old.
+How _ is it to the station? Two kilometres.|far|many;old|Na vzdálenost se ptáme How far.
+I was born _ 2016.|in|on;at|U roku je in.
+See you _ Friday.|on|in;at|U dnů je on.
+I get up _ seven o'clock.|at|on;in|U hodin je at.
+It is cold _ winter.|in|on;at|U ročních období je in.
+My party is _ the fifth of May.|on|in;at|U přesného data je on.
+Která věta je správně?|My father never drinks coffee.|My father drinks never coffee.;Never my father coffee drinks.|Never stojí před významovým slovesem.
+Která věta je správně?|Can you help me?|Can help you me?;Help you can me?|Otázka: can, kdo, sloveso.
+Která věta je správně?|What are you doing?|What you are doing?;What doing you are?|V otázce je are před you.
+Která věta je správně?|Does he like fish?|Does he likes fish?;Likes he fish?|Po does je základní tvar slovesa.
+Která věta je správně?|There is a cat in the tree.|There a cat is in the tree.;A cat there is in the tree.|Věta začíná There is.
+Míč je za gaučem: The ball is _ the sofa.|behind|under;in|Za = behind.
+Pes je před domem: The dog is _ the house.|in front of|behind;next to|Před = in front of.
+Lampa je mezi postelí a skříní: The lamp is _ the bed and the wardrobe.|between|behind;under|Mezi dvěma věcmi = between.
+Obraz je nad postelí: The picture is _ the bed.|above|under;between|Nad = above.`);
 const EF=L(`Co odpovíš na „Thank you“?|You're welcome.|Yes, please.;Excuse me.;Good luck.|You're welcome znamená není zač.
 Co řekneš, když do někoho omylem strčíš?|I'm sorry.|Congratulations!;You're welcome.;See you.|I'm sorry je omluva.
 Co odpovíš na „How are you?“|I'm fine, thanks.|I'm ten.;I'm Tom.;Yes, I am.|How are you znamená jak se máš.
@@ -563,7 +890,35 @@ Kamarád vyhrál závod. Co mu řekneš?|Congratulations!|I'm sorry.;Get well so
 Co řekneš před spaním?|Good night!|Good morning!;Good afternoon!;Hello!|Good night znamená dobrou noc.
 Jak oslovíš cizího člověka, když se chceš zeptat na cestu?|Excuse me.|Goodbye.;Congratulations.;Good night.|Excuse me znamená promiňte.
 Co znamená „What time is it?“|Kolik je hodin?|Kdy přijdeš?;Jaké je počasí?;Máš čas?|Ptáme se na čas.
-Co znamená „See you tomorrow!“|Uvidíme se zítra!|Viděl jsem tě včera.;Přijď pozdě.;Podívej se ráno.|Tomorrow znamená zítra.`);
+Co znamená „See you tomorrow!“|Uvidíme se zítra!|Viděl jsem tě včera.;Přijď pozdě.;Podívej se ráno.|Tomorrow znamená zítra.
+Co řekneš, když odcházíš od kamaráda?|Goodbye.|Hello.;Good morning.;Welcome.|Goodbye znamená na shledanou.
+Co řekneš ráno paní učitelce?|Good morning.|Good night.;Goodbye.;Good evening.|Good morning znamená dobré ráno.
+Co odpovíš na „Nice to meet you.“|Nice to meet you, too.|Yes, I do.;I'm sorry.;No, thanks.|Nice to meet you znamená těší mě, too je také.
+Jak se zeptáš na jméno?|What's your name?|How are you?;Where are you?;How old are you?|What's your name znamená jak se jmenuješ.
+Jak se zeptáš na cenu?|How much is it?|How old is it?;What time is it?;Where is it?|How much is it znamená kolik to stojí.
+Jak někoho požádáš, aby větu zopakoval?|Can you say it again, please?|Can I go home, please?;Can you swim?;Do you like it?|Again znamená znovu.
+Nerozumíš. Co řekneš?|I don't understand.|I don't like it.;I'm fine.;I'm not here.|Understand znamená rozumět.
+Někdo ti nabízí sušenku a ty ji chceš. Co řekneš?|Yes, please.|No, thank you.;You're welcome.;Good luck!|Yes, please znamená ano, prosím.
+Někdo ti nabízí sušenku a ty ji nechceš. Co řekneš?|No, thank you.|Go away!;Yes, please.;Excuse me.|No, thank you je slušné odmítnutí.
+Co popřeješ o Vánocích?|Merry Christmas!|Happy birthday!;Happy Easter!;Good luck!|Merry Christmas znamená veselé Vánoce.
+Co popřeješ 1. ledna?|Happy New Year!|Merry Christmas!;Happy birthday!;Get well soon!|Happy New Year znamená šťastný nový rok.
+Kamarád jde psát test. Co mu popřeješ?|Good luck!|Happy birthday!;Good night!;Get well soon!|Good luck znamená hodně štěstí.
+Něco někomu podáváš. Co řekneš?|Here you are.|Where are you?;I am here.;Give me that.|Here you are znamená tady máš, prosím.
+Co znamená „I'm lost.“|Ztratil jsem se.|Prohrál jsem.;Mám hlad.;Jsem doma.|Lost znamená ztracený. Prohrál jsem je I lost.
+Co znamená „Come in!“|Pojď dál!|Odejdi!;Počkej venku!;Pospěš si!|Come in znamená pojď dál.
+Co znamená „Hurry up!“|Pospěš si!|Vstávej!;Buď zticha!;Posaď se!|Hurry znamená spěchat.
+Co znamená „Be quiet!“|Buď zticha!|Buď rychlý!;Buď opatrný!;Buď hodný!|Quiet znamená tichý.
+Co znamená „Be careful!“|Buď opatrný!|Buď zticha!;Buď rychlý!;Buď veselý!|Careful znamená opatrný.
+Co znamená „Sit down, please.“|Posaď se, prosím.|Vstaň, prosím.;Počkej, prosím.;Pojď sem, prosím.|Sit down znamená posadit se.
+Co znamená „Turn left.“|Zahni doleva.|Zahni doprava.;Jdi rovně.;Zastav.|Left znamená vlevo.
+Co znamená „Go straight on.“|Jdi rovně.|Zahni doleva.;Zastav.;Vrať se.|Straight on znamená rovně.
+Co znamená „Have a nice day!“|Hezký den!|Dobrou chuť!;Dobrou noc!;Hodně štěstí!|Nice day znamená hezký den.
+Co znamená „Hello, this is Eva.“ v telefonu?|Ahoj, tady Eva.|Ahoj, kde je Eva?;Ahoj, Evo.;Tohle není Eva.|Do telefonu se představujeme This is …
+Co odpovíš na „Where are you from?“|I'm from Prague.|I'm at home.;I'm ten.;I'm fine, thanks.|Where are you from znamená odkud jsi.
+Co odpovíš na „What's the weather like?“|It's sunny.|I like it.;It's Monday.;It's blue.|Ptáme se, jaké je počasí.
+Co odpovíš na „What's your favourite subject?“|It's maths.|It's pizza.;It's a dog.;It's Sunday.|Subject je školní předmět.
+Co odpovíš na „Can I sit here?“|Yes, of course.|Yes, I am.;You're welcome.;It's a chair.|Of course znamená samozřejmě.
+Jak si v restauraci objednáš čaj?|I'd like a cup of tea, please.|I don't like tea.;Do you like tea?;This is my tea.|I'd like …, please znamená rád bych, prosím.`);
 const ES=L(`My sister has got long hair and blue eyes.|Sestra má dlouhé vlasy a modré oči.|Sestra má krátké vlasy a modré oči.;Sestra má dlouhé vlasy a hnědé oči.
 We go swimming every Saturday.|Každou sobotu chodíme plavat.|Každou neděli chodíme plavat.;V sobotu jsme byli plavat.
 The library is next to the post office.|Knihovna je vedle pošty.|Knihovna je naproti poště.;Pošta je v knihovně.
@@ -575,7 +930,35 @@ Our train leaves at half past six.|Vlak nám odjíždí v půl sedmé.|Vlak nám
 I will call you after dinner.|Zavolám ti po večeři.|Zavolám ti před večeří.;Volal jsem ti po večeři.
 My grandparents live in a small village.|Prarodiče bydlí v malé vesnici.|Prarodiče bydlí ve velkém městě.;Rodiče bydlí v malé vesnici.
 Don't forget your umbrella, it is raining.|Nezapomeň si deštník, prší.|Nezapomeň si bundu, sněží.;Ztratil jsem deštník, když pršelo.
-She was ill last week.|Minulý týden byla nemocná.|Tento týden je nemocná.;Minulý týden byla na výletě.`);
+She was ill last week.|Minulý týden byla nemocná.|Tento týden je nemocná.;Minulý týden byla na výletě.
+I have lunch at school every day.|Každý den obědvám ve škole.|Každý den snídám doma.;Dnes obědvám doma.
+There is a black cat under the car.|Pod autem je černá kočka.|Na autě je černá kočka.;Pod autem je černý pes.
+My brother can play the guitar.|Bratr umí hrát na kytaru.|Bratr neumí hrát na kytaru.;Bratr umí hrát na klavír.
+We are going to the cinema tonight.|Dnes večer jdeme do kina.|Včera večer jsme byli v kině.;Dnes večer jdeme do divadla.
+Her birthday is in March.|Narozeniny má v březnu.|Narozeniny má v květnu.;Narozeniny má v srpnu.
+Turn right at the bank.|U banky zahni doprava.|U banky zahni doleva.;U pošty zahni doprava.
+I can't find my keys.|Nemůžu najít klíče.|Našel jsem klíče.;Nemůžu najít knihu.
+The shop closes at five o'clock.|Obchod zavírá v pět hodin.|Obchod otevírá v pět hodin.;Obchod zavírá v devět hodin.
+We had fish and potatoes for dinner.|K večeři jsme měli rybu a brambory.|K večeři jsme měli kuře a brambory.;K večeři jsme měli rybu a rýži.
+His jacket is green and black.|Má zelenočernou bundu.|Má zelenočerné kalhoty.;Má modročernou bundu.
+It is too hot, let's go swimming.|Je moc horko, pojďme plavat.|Je moc zima, pojďme domů.;Je moc horko, pojďme domů.
+My aunt works in a hospital.|Teta pracuje v nemocnici.|Teta leží v nemocnici.;Strýc pracuje v nemocnici.
+I brush my teeth twice a day.|Čistím si zuby dvakrát denně.|Čistím si zuby jednou denně.;Myju si ruce dvakrát denně.
+The bus stop is in front of the school.|Autobusová zastávka je před školou.|Autobusová zastávka je za školou.;Před školou je parkoviště.
+How many pencils have you got?|Kolik máš tužek?|Kolik stojí tužka?;Kde máš tužky?
+We didn't go to school yesterday.|Včera jsme nešli do školy.|Zítra nejdeme do školy.;Včera jsme šli do školy.
+She is taller than her brother.|Je vyšší než její bratr.|Je menší než její bratr.;Je starší než její bratr.
+Please close the door.|Zavři prosím dveře.|Otevři prosím dveře.;Zavři prosím okno.
+There are four apples on the table.|Na stole jsou čtyři jablka.|Na stole jsou čtyři hrušky.;Pod stolem jsou čtyři jablka.
+My favourite day is Friday.|Můj nejoblíbenější den je pátek.|Můj nejoblíbenější den je čtvrtek.;Můj nejoblíbenější den je neděle.
+They are playing football in the garden.|Hrají na zahradě fotbal.|Hrají v parku fotbal.;Hrají na zahradě tenis.
+I would like a glass of water, please.|Prosím sklenici vody.|Prosím sklenici mléka.;Prosím hrnek čaje.
+The boy in the red T-shirt is my cousin.|Kluk v červeném tričku je můj bratranec.|Kluk v červené čepici je můj bratranec.;Kluk v červeném tričku je můj bratr.
+What time do you get up?|V kolik hodin vstáváš?|V kolik hodin chodíš spát?;Kolik je hodin?
+We will visit our grandparents on Sunday.|V neděli navštívíme prarodiče.|V sobotu navštívíme prarodiče.;V neděli jsme navštívili prarodiče.
+Monkeys like bananas.|Opice mají rády banány.|Opice nemají rády banány.;Opice mají rády jablka.
+He was late because he missed the bus.|Přišel pozdě, protože mu ujel autobus.|Přišel pozdě, protože zaspal.;Přišel včas, protože jel autobusem.
+I usually read a book before bed.|Před spaním si obvykle čtu.|Před spaním se obvykle dívám na televizi.;Ráno si obvykle čtu.`);
 Object.assign(T[5],{
  en_slov:['Slovíčka','a',n=>rep(n,()=>{const g=pick(W5),r=pick(g),o=mix(g.filter(x=>x!==r)).slice(0,3),e=`${r[1]} = ${r[0]}`;return ri(0,1)?C(`Jak se anglicky řekne „${r[0]}“?`,r[1],o.map(x=>x[1]),e):C(`Co znamená „${r[1]}“?`,r[0],o.map(x=>x[0]),e,{say:r[1],show:1})})],
  en_byt:['Být, mít, umět, muset','a',n=>fromList(EB,n).map(mc)],
@@ -619,13 +1002,16 @@ const train=g=>{const w=P[g].w.slice(-30),W=Math.max(w.length*62+130,innerWidth)
 // ----- jízda -----
 const isMix=t=>t==='mix'||t==='mixen',mixOf=(g,t)=>Object.keys(T[g]).filter(k=>(T[g][k][1]==='a')===(t==='mixen'));
 const qk=q=>[q.q,q.a,q.say,q.pic].join('|');
-const start=(g,t)=>{let q;const tag=(l,t)=>l.map(x=>({...x,t}));
+// Nejdřív úlohy, které dítě ještě nemělo, pak ty, které mělo nejdéle. seen[téma] = otisky od nejstarší po nejnovější.
+const sk=q=>{let h=5381;for(const c of q.tx||qk(q))h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+const fresh=(g,t,n,not=[])=>{const s=P[g].seen?.[t]||[],no=not.map(qk),l=T[g][t][2](200,lvl(g,t)).filter(q=>!no.includes(qk(q))).map(q=>[s.lastIndexOf(sk(q)),{...q,t}]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);return l[0]?.tx?l:mix(l)};
+const start=(g,t)=>{let q;
  if(isMix(t)){const ks=mixOf(g,t),old=mix(P[g].miss.filter(m=>ks.includes(m.t))).slice(0,3),bag=ks.flatMap(k=>{const r=rate(g,k);return Array((r===null?3:r<.6?5:r<.85?3:1)*(g==5&&T[g][k][1]==='m'?2.3:1)*3|0).fill(k)});q=old.slice();
-  for(let i=0;q.length<LEN&&i<60;i++){const k=pick(bag),x=tag(T[g][k][2](1,lvl(g,k)),k)[0];if(!q.some(y=>qk(y)===qk(x)))q.push(x)}q=mix(q)}
- else q=tag(T[g][t][2](LEN,lvl(g,t)),t);
+  while(q.length<LEN)q.push(...fresh(g,pick(bag),1,q));q=mix(q)}
+ else q=fresh(g,t,LEN);
  R={g,t,qs:q,n:q.length,i:0,done:0,ok:0,bad:[],inp:'',ans:null,end:0};msg='';shown=null;save();show('ride')};
 const answer=v=>{if(!R||R.ans!==null||R.end)return;const q=R.qs[R.i],ok=v===q.a,p=P[R.g];R.ans=v;
- if(!q.rep){p.st[q.t]=((p.st[q.t]||'')+(ok?1:0)).slice(-40);if(ok)R.ok++;else{R.bad.push(q);R.qs.push({...q,rep:1})}}
+ if(!q.rep){const h=sk(q);(p.seen??={})[q.t]=[...(p.seen[q.t]||[]).filter(x=>x!==h),h].slice(-150);p.st[q.t]=((p.st[q.t]||'')+(ok?1:0)).slice(-40);if(ok)R.ok++;else{R.bad.push(q);R.qs.push({...q,rep:1})}}
  const same=m=>qk(m)===qk(q);
  if(ok&&!q.rep)p.miss=p.miss.filter(m=>!same(m));else if(!ok&&!p.miss.some(same)){const{rep:_,...c}=q;p.miss=[...p.miss,c].slice(-25)}
  if(ok||q.rep)R.done++;
